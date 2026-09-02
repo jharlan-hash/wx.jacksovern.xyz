@@ -1,0 +1,3 @@
+User-agent: *
+
+http://wx.jacksovern.xyz/sitemap.xml
