@@ -1,6 +1,6 @@
 +++
 draft = false
-title = "Gallery - Very Very Very much a work in progress. Don't judge yet."
+title = "Gallery - Very much a work in progress."
 +++
 {{<gallery
     globalMatch="images/gallery/*"
