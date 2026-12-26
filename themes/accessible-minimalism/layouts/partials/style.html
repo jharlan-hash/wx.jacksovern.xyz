@@ -4,27 +4,35 @@
   }
 
   :root {
-    --bg: #dde5ee;
+    --bg: #2f6b41;
     --surface: #ffffff;
-    --surface-subtle: #f3f6fa;
-    --surface-bar: #e6edf5;
-    --border: #c2cdd9;
-    --border-strong: #8ea4bc;
-    --text: #111827;
-    --text-secondary: #374151;
-    --text-muted: #526071;
-    --accent: #0d4e97;
-    --accent-dark: #093a73;
-    --link: #0d4e97;
-    --link-visited: #4c2d73;
-    --link-hover: #a61b1b;
+    --surface-subtle: #f3f7f4;
+    --surface-bar: #e4efe6;
+    --border: #bdd0c1;
+    --border-strong: #7d9c85;
+    --text: #121c15;
+    --text-secondary: #334538;
+    --text-muted: #4d6152;
+    --accent: #1b6535;
+    --accent-dark: #124825;
+    --link: #145a2d;
+    --link-visited: #3f4f22;
+    --link-hover: #9a2b1f;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image: linear-gradient(180deg, #cfe3d2 0%, #83b28c 38%, #3a754c 78%, #1e4b2d 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
   }
 
   body {
     margin: 0;
     padding: 0 12px 24px;
-    background-color: var(--bg);
+    background: transparent;
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 13px;
@@ -329,7 +337,7 @@
     background: transparent;
     border: 0;
     border-right: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e6eff8;
+    color: #e4f2e8;
     font-family: inherit;
     font-size: 12px;
     font-weight: 500;
