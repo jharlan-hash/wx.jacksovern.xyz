@@ -1,9 +1,12 @@
 <header class="masthead">
   <div class="masthead-inner">
-    <div class="masthead-title">
-      <a href="/">{{ .Site.Title }}</a>
+    <div>
+      <div class="masthead-title">
+        <a href="/">{{ .Site.Title }}</a>
+      </div>
+      <div class="masthead-sub">self-taught meteorology links, loops, and notes</div>
     </div>
-    <div class="masthead-sub">Personal Meteorology Reference &amp; Resource Index</div>
+    <div class="masthead-clock mono" id="utc-clock" title="Current UTC time">{{ now.UTC.Format "2006-01-02 15:04 UTC" }}</div>
   </div>
 </header>
 <nav class="navbar" aria-label="Primary navigation">
@@ -23,3 +26,17 @@
     <a href="{{ $item.url }}"{{ if eq $current $item.url }} class="active" aria-current="page"{{ end }}>{{ $item.name }}</a>
   {{- end -}}
 </nav>
+<script>
+(function(){
+  var el = document.getElementById("utc-clock");
+  if (!el) return;
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function tick() {
+    var d = new Date();
+    el.textContent = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) + " " +
+      pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + ":" + pad(d.getUTCSeconds()) + " UTC";
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>

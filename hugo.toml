@@ -3,7 +3,16 @@ locale = "en-us"
 title = "Jack's Weather Resources"
 theme = ["accessible-minimalism"]
 disableHugoGeneratorInject = true
+disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
+
+[params]
+  author = "Jack Sovern"
+  description = "A collection of meteorology links, radar and satellite loops, and cheat sheets I actually use."
+  homeUrl = "https://jacksovern.xyz/"
+
+[markup.goldmark.renderer]
+  unsafe = true
 
 [menu]
   [[menu.main]]

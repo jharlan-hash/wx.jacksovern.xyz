@@ -1,8 +1,22 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-<ul>
-  {{ range .Pages.ByTitle }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-  {{ end }}
-</ul>
+<h1>All Sections</h1>
+<p>Everything on the site, in one list.</p>
+<div class="wx-table-wrap">
+  <table class="wx-table">
+    <thead>
+      <tr>
+        <th>Section</th>
+        <th>What&rsquo;s on it</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .Pages.ByTitle }}
+      <tr>
+        <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+        <td>{{ .Description | default "" }}</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
 {{ end }}

@@ -3,7 +3,13 @@
   <div class="footer-row">
     <span class="mono">wx.jacksovern.xyz</span>
     <span class="sep" aria-hidden="true">|</span>
-    <span class="mono">Last built {{ now.UTC.Format "2006-01-02 15:04 UTC" }}</span>
+    <a href="{{ .Site.Params.homeUrl | default "https://jacksovern.xyz/" }}">jacksovern.xyz</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="/posts/">All sections</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="/index.xml">RSS</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <span class="mono">Built {{ now.UTC.Format "2006-01-02 15:04 UTC" }}</span>
     <span class="sep" aria-hidden="true">|</span>
     <a href="#top">Back to top</a>
   </div>
