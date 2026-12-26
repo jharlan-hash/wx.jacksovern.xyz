@@ -8,18 +8,8 @@ enableRobotsTXT = true
 
 [params]
   author = "Jack Sovern"
-  description = "A collection of meteorology links, radar and satellite loops, and cheat sheets I actually use."
+  description = "Meteorology links, radar/satellite loops, and cheat sheets I use to teach myself weather"
   homeUrl = "https://jacksovern.xyz/"
 
 [markup.goldmark.renderer]
   unsafe = true
-
-[menu]
-  [[menu.main]]
-    name = "Home"
-    url = "/"
-    weight = 1
-  [[menu.main]]
-    name = "Posts"
-    url = "/posts/"
-    weight = 2

@@ -1,18 +1,16 @@
 {{ define "main" }}
-<h1>Product Not Found</h1>
-<p class="not-found-code">HTTP 404 &mdash; There&rsquo;s nothing here (either I moved it or typed a link wrong).</p>
-<p>Head back to the <a href="/">home page</a> or pick a section below:</p>
+<h1>Page not found</h1>
+<p class="not-found-code">HTTP 404: nothing here (probably a broken link or a typo)</p>
+<p>Head back to the <a href="/">home page</a> or pick a section below.</p>
 <div class="wx-box">
   <div class="wx-box-title">Available sections</div>
   <div class="wx-box-body">
     <ul>
-      <li><a href="/posts/satellite_imagery/">Satellite Imagery</a></li>
-      <li><a href="/posts/forecasting/">Forecasting</a></li>
-      <li><a href="/posts/radar/">Radar</a></li>
-      <li><a href="/posts/on-the-chase/">On The Chase</a></li>
-      <li><a href="/posts/cheat_sheets/">Cheat Sheets</a></li>
-      <li><a href="/posts/gallery/">Gallery</a></li>
-      <li><a href="/posts/publications/">Publications</a></li>
+      {{- with site.GetPage "/posts" -}}
+        {{- range .Pages.ByTitle -}}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end -}}
+      {{- end -}}
     </ul>
   </div>
 </div>

@@ -1,14 +1,12 @@
 +++
 draft = false
-title = 'Cheat Sheets'
-description = "Reference PDFs, dual-pol graphics, SPC risk levels, EF scale, and quick unit conversions."
+title = 'Cheat sheets'
+description = "Reference PDFs, dual-pol charts, SPC risk levels, EF scale, and unit conversions"
 +++
-
-The stuff I actually keep open in another tab when I'm reading a discussion or trying not to mix up ZDR and CC.
 
 {{<wx-gallery glob="images/cheat_sheets/*" sortOrder="asc">}}
 
-## SPC Convective Outlook Categories
+## SPC convective outlook categories
 
 <div class="wx-table-wrap">
   <table class="wx-table">
@@ -21,100 +19,125 @@ The stuff I actually keep open in another tab when I'm reading a discussion or t
     </thead>
     <tbody>
       <tr>
-        <td class="risk-tstm">Thunderstorm</td>
-        <td class="mono">TSTM</td>
-        <td>Ordinary thunderstorms possible; severe storms not expected.</td>
+        <td class="risk-tstm nowrap">Thunderstorm</td>
+        <td class="mono nowrap">TSTM</td>
+        <td>Ordinary thunderstorms possible; severe storms not expected</td>
       </tr>
       <tr>
-        <td class="risk-mrgl">Marginal (1/5)</td>
-        <td class="mono">MRGL</td>
-        <td>Isolated severe storms possible, usually short-lived or limited in coverage.</td>
+        <td class="risk-mrgl nowrap">Marginal (1/5)</td>
+        <td class="mono nowrap">MRGL</td>
+        <td>Isolated severe storms possible, usually short-lived or limited in coverage</td>
       </tr>
       <tr>
-        <td class="risk-slgt">Slight (2/5)</td>
-        <td class="mono">SLGT</td>
-        <td>Scattered severe storms possible; organized clusters or a few supercells.</td>
+        <td class="risk-slgt nowrap">Slight (2/5)</td>
+        <td class="mono nowrap">SLGT</td>
+        <td>Scattered severe storms possible; organized clusters or a few supercells</td>
       </tr>
       <tr>
-        <td class="risk-enh">Enhanced (3/5)</td>
-        <td class="mono">ENH</td>
-        <td>More persistent or widespread severe storms, with higher-end wind, hail, or tornado threats possible.</td>
+        <td class="risk-enh nowrap">Enhanced (3/5)</td>
+        <td class="mono nowrap">ENH</td>
+        <td>More persistent or widespread severe storms, with higher-end wind, hail, or tornado threats possible</td>
       </tr>
       <tr>
-        <td class="risk-mdt">Moderate (4/5)</td>
-        <td class="mono">MDT</td>
-        <td>Widespread severe weather likely, often including significant wind, hail, or strong tornadoes.</td>
+        <td class="risk-mdt nowrap">Moderate (4/5)</td>
+        <td class="mono nowrap">MDT</td>
+        <td>Widespread severe weather likely, often including significant wind, hail, or strong tornadoes</td>
       </tr>
       <tr>
-        <td class="risk-high">High (5/5)</td>
-        <td class="mono">HIGH</td>
-        <td>Rare days with a major severe weather outbreak expected.</td>
+        <td class="risk-high nowrap">High (5/5)</td>
+        <td class="mono nowrap">HIGH</td>
+        <td>Rare days with a major severe weather outbreak expected</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-## Enhanced Fujita (EF) Scale
+## Enhanced Fujita (EF) scale
 
 <div class="wx-table-wrap">
   <table class="wx-table">
     <thead>
       <tr>
         <th>Rating</th>
-        <th>3-Second Gust (mph)</th>
-        <th>Typical Damage</th>
+        <th class="num">3-second gust (mph)</th>
+        <th>Typical damage</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td class="mono">EF0</td><td class="mono">65&ndash;85</td><td>Light &mdash; shingles, gutters, shallow-rooted trees.</td></tr>
-      <tr><td class="mono">EF1</td><td class="mono">86&ndash;110</td><td>Moderate &mdash; roof surfaces stripped, broken windows, mobile homes overturned.</td></tr>
-      <tr><td class="mono">EF2</td><td class="mono">111&ndash;135</td><td>Considerable &mdash; roofs torn off frame houses, large trees snapped or uprooted.</td></tr>
-      <tr><td class="mono">EF3</td><td class="mono">136&ndash;165</td><td>Severe &mdash; most stories of well-built houses destroyed, heavy cars lifted.</td></tr>
-      <tr><td class="mono">EF4</td><td class="mono">166&ndash;200</td><td>Devastating &mdash; well-constructed houses leveled, structures blown off weak foundations.</td></tr>
-      <tr><td class="mono">EF5</td><td class="mono">&gt; 200</td><td>Incredible &mdash; strong frame houses swept clean off foundations.</td></tr>
+      <tr><td class="mono nowrap">EF0</td><td class="mono num">65&ndash;85</td><td>Light: shingles, gutters, shallow-rooted trees</td></tr>
+      <tr><td class="mono nowrap">EF1</td><td class="mono num">86&ndash;110</td><td>Moderate: roof surfaces stripped, broken windows, mobile homes overturned</td></tr>
+      <tr><td class="mono nowrap">EF2</td><td class="mono num">111&ndash;135</td><td>Considerable: roofs torn off frame houses, large trees snapped or uprooted</td></tr>
+      <tr><td class="mono nowrap">EF3</td><td class="mono num">136&ndash;165</td><td>Severe: most stories of well-built houses destroyed, heavy cars lifted</td></tr>
+      <tr><td class="mono nowrap">EF4</td><td class="mono num">166&ndash;200</td><td>Devastating: well-constructed houses leveled, structures blown off weak foundations</td></tr>
+      <tr><td class="mono nowrap">EF5</td><td class="mono num">&gt; 200</td><td>Incredible: strong frame houses swept clean off foundations</td></tr>
     </tbody>
   </table>
 </div>
 
-## Quick Unit Conversions
+## Unit conversions
 
-<div class="wx-cols">
+<div class="spc-trio">
   <div class="wx-box">
     <div class="wx-box-title">Wind speed</div>
     <div class="wx-box-body">
-      <table class="wx-table">
-        <thead>
-          <tr><th>kt</th><th>mph</th><th>m/s</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">15</td><td class="mono">17</td><td class="mono">8</td></tr>
-          <tr><td class="mono">25</td><td class="mono">29</td><td class="mono">13</td></tr>
-          <tr><td class="mono">35</td><td class="mono">40</td><td class="mono">18</td></tr>
-          <tr><td class="mono">50</td><td class="mono">58</td><td class="mono">26</td></tr>
-          <tr><td class="mono">65</td><td class="mono">75</td><td class="mono">33</td></tr>
-          <tr><td class="mono">100</td><td class="mono">115</td><td class="mono">51</td></tr>
-        </tbody>
-      </table>
-      <p class="muted mono" style="margin:8px 0 0;">mph &asymp; kt &times; 1.15 &middot; m/s &asymp; kt &times; 0.51</p>
+      <div class="wx-table-wrap">
+        <table class="wx-table">
+          <thead>
+            <tr><th class="num">kt</th><th class="num">mph</th><th class="num">m/s</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono num">15</td><td class="mono num">17</td><td class="mono num">8</td></tr>
+            <tr><td class="mono num">25</td><td class="mono num">29</td><td class="mono num">13</td></tr>
+            <tr><td class="mono num">35</td><td class="mono num">40</td><td class="mono num">18</td></tr>
+            <tr><td class="mono num">50</td><td class="mono num">58</td><td class="mono num">26</td></tr>
+            <tr><td class="mono num">65</td><td class="mono num">75</td><td class="mono num">33</td></tr>
+            <tr><td class="mono num">100</td><td class="mono num">115</td><td class="mono num">51</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted mono wx-note">mph &asymp; kt &times; 1.15 &middot; m/s &asymp; kt &times; 0.51</p>
     </div>
   </div>
   <div class="wx-box">
-    <div class="wx-box-title">Pressure and temperature</div>
+    <div class="wx-box-title">Pressure</div>
     <div class="wx-box-body">
-      <table class="wx-table">
-        <thead>
-          <tr><th>hPa (mb)</th><th>inHg</th><th>&deg;C &rarr; &deg;F</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">1020</td><td class="mono">30.12</td><td class="mono">0 &rarr; 32</td></tr>
-          <tr><td class="mono">1013</td><td class="mono">29.92</td><td class="mono">10 &rarr; 50</td></tr>
-          <tr><td class="mono">1000</td><td class="mono">29.53</td><td class="mono">15 &rarr; 59</td></tr>
-          <tr><td class="mono">980</td><td class="mono">28.94</td><td class="mono">20 &rarr; 68</td></tr>
-          <tr><td class="mono">960</td><td class="mono">28.35</td><td class="mono">25 &rarr; 77</td></tr>
-          <tr><td class="mono">940</td><td class="mono">27.76</td><td class="mono">30 &rarr; 86</td></tr>
-        </tbody>
-      </table>
-      <p class="muted mono" style="margin:8px 0 0;">inHg &asymp; hPa &times; 0.02953 &middot; &deg;F = 1.8&deg;C + 32</p>
+      <div class="wx-table-wrap">
+        <table class="wx-table">
+          <thead>
+            <tr><th class="num">hPa (mb)</th><th class="num">inHg</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono num">1020</td><td class="mono num">30.12</td></tr>
+            <tr><td class="mono num">1013</td><td class="mono num">29.92</td></tr>
+            <tr><td class="mono num">1000</td><td class="mono num">29.53</td></tr>
+            <tr><td class="mono num">980</td><td class="mono num">28.94</td></tr>
+            <tr><td class="mono num">960</td><td class="mono num">28.35</td></tr>
+            <tr><td class="mono num">940</td><td class="mono num">27.76</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted mono wx-note">inHg &asymp; hPa &times; 0.02953</p>
+    </div>
+  </div>
+  <div class="wx-box">
+    <div class="wx-box-title">Temperature</div>
+    <div class="wx-box-body">
+      <div class="wx-table-wrap">
+        <table class="wx-table">
+          <thead>
+            <tr><th class="num">&deg;C</th><th class="num">&deg;F</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono num">0</td><td class="mono num">32</td></tr>
+            <tr><td class="mono num">10</td><td class="mono num">50</td></tr>
+            <tr><td class="mono num">15</td><td class="mono num">59</td></tr>
+            <tr><td class="mono num">20</td><td class="mono num">68</td></tr>
+            <tr><td class="mono num">25</td><td class="mono num">77</td></tr>
+            <tr><td class="mono num">30</td><td class="mono num">86</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted mono wx-note">&deg;F = 1.8&deg;C + 32</p>
     </div>
   </div>
 </div>

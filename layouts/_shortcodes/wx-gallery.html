@@ -4,29 +4,37 @@
 {{- $items := resources.Match $pattern -}}
 {{- $images := slice -}}
 {{- $pdfs := slice -}}
-{{- range $res := sort $items "Name" $sortOrder -}}
+{{- range $res := $items -}}
   {{- $ext := lower (path.Ext $res.Name) -}}
   {{- if and (eq $res.ResourceType "image") (not (strings.HasSuffix $res.Name ".poster.jpg")) -}}
-    {{- $images = $images | append $res -}}
+    {{- $images = $images | append (dict "sortKey" (lower $res.Name) "res" $res) -}}
   {{- else if eq $ext ".pdf" -}}
-    {{- $pdfs = $pdfs | append $res -}}
+    {{- $pdfs = $pdfs | append (dict "sortKey" (lower $res.Name) "res" $res) -}}
   {{- end -}}
 {{- end -}}
+{{- $images = sort $images "sortKey" $sortOrder -}}
+{{- $pdfs = sort $pdfs "sortKey" $sortOrder -}}
 
 {{- if gt (len $pdfs) 0 -}}
 <div class="wx-box">
   <div class="wx-box-title">PDF reference sheets</div>
   <div class="wx-box-body">
     <ul>
-      {{- range $pdf := $pdfs -}}
+      {{- range $entry := $pdfs -}}
+        {{- $pdf := $entry.res -}}
         {{- $base := path.Base $pdf.Name -}}
         {{- $stem := strings.TrimSuffix (path.Ext $base) $base -}}
         {{- $label := replaceRE `[_-]+` " " $stem -}}
         {{- $bytes := len $pdf.Content -}}
-        {{- $sizeLabel := printf "%.1f MB" (div (float $bytes) 1048576.0) -}}
+        {{- $sizeLabel := "" -}}
+        {{- if ge $bytes 1048576 -}}
+          {{- $sizeLabel = printf "%.1f MB" (div (float $bytes) 1048576.0) -}}
+        {{- else -}}
+          {{- $sizeLabel = printf "%.0f KB" (div (float $bytes) 1024.0) -}}
+        {{- end -}}
         <li>
           <a href="{{ $pdf.RelPermalink }}">{{ $label }}</a>
-          <span class="mono muted">({{ $sizeLabel }} PDF)</span>
+          <span class="mono muted">&middot; {{ $sizeLabel }} PDF</span>
         </li>
       {{- end -}}
     </ul>
@@ -44,22 +52,31 @@
   "vrot" "Rotational Velocity (Vrot)"
 -}}
 <div class="wx-gallery-grid">
-  {{- range $img := $images -}}
+  {{- range $idx, $entry := $images -}}
+    {{- $img := $entry.res -}}
     {{- $base := path.Base $img.Name -}}
     {{- $stem := strings.TrimSuffix (path.Ext $base) $base -}}
+    {{- $hasNamedLabel := isset $labels $stem -}}
     {{- $label := index $labels $stem | default (replaceRE `[_-]+` " " $stem) -}}
     {{- $meta := resources.GetMatch (printf "%s.meta" $img.Name) -}}
     {{- if $meta -}}
       {{- $md := $meta.Content | unmarshal -}}
-      {{- with $md.Title }}{{ $label = . }}{{ end -}}
-      {{- with $md.ImageDescription }}{{ $label = . }}{{ end -}}
+      {{- with $md.Title }}{{ $label = . }}{{ $hasNamedLabel = true }}{{ end -}}
+      {{- with $md.ImageDescription }}{{ $label = . }}{{ $hasNamedLabel = true }}{{ end -}}
+    {{- end -}}
+    {{- $showCaption := or (ne $fitMode "cover") $hasNamedLabel -}}
+    {{- $alt := $label -}}
+    {{- if not $showCaption -}}
+      {{- $alt = printf "Weather photo %d" (add $idx 1) -}}
     {{- end -}}
     {{- $rotated := $img.Filter images.AutoOrient -}}
     {{- $thumb := $rotated.Fit "600x600 q85" -}}
     <div class="wx-thumb{{ if eq $fitMode "cover" }} is-photo{{ end }}">
       <a href="{{ $img.RelPermalink }}">
-        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" decoding="async" alt="{{ $label }}" />
+        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" decoding="async" alt="{{ $alt }}" />
+        {{- if $showCaption }}
         <div class="wx-thumb-caption">{{ $label }}</div>
+        {{- end }}
       </a>
     </div>
   {{- end -}}

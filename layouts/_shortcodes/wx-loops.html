@@ -5,7 +5,7 @@
 {{- $labels := dict
   "qlcs-600-compfp" "QLCS Composite Radar Loop"
   "tdwx_torfp" "Tornado Radar Loop"
-  "Edouard_1-2Sep26_KLCH" "Hurricane Edouard (KLCH, Sep 1-2)"
+  "Edouard_1-2Sep26_KLCH" "Hurricane Edouard (KLCH, Sep 1&ndash;2)"
   "ikefp" "Hurricane Ike Loop"
   "mimictpw_global2_latestfp" "MIMIC-TPW Global Latest"
 -}}
@@ -27,13 +27,13 @@
       {{- $sizeLabel = printf "%.0f KB" (div (float $bytes) 1024.0) -}}
     {{- end -}}
     <div class="wx-card">
-      <video controls loop autoplay muted playsinline preload="metadata"{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }} aria-label="{{ $label }}">
+      <video controls loop muted playsinline preload="metadata"{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }} aria-label="{{ $label | plainify }}">
         <source src="{{ $video.RelPermalink }}" type="video/mp4" />
-        Your browser does not support inline video. <a href="{{ $video.RelPermalink }}">Download loop ({{ $sizeLabel }})</a>.
+        Your browser does not support inline video. <a href="{{ $video.RelPermalink }}">Download loop ({{ $sizeLabel }})</a>
       </video>
       <div class="wx-caption">
-        <span class="wx-caption-title">{{ $label }}</span>
-        <span class="mono">{{ $sizeLabel }} &middot; <a href="{{ $video.RelPermalink }}">MP4</a></span>
+        <span class="wx-caption-title">{{ $label | safeHTML }}</span>
+        <span class="mono muted">{{ $sizeLabel }} &middot; <a href="{{ $video.RelPermalink }}">MP4</a></span>
       </div>
     </div>
   {{- end -}}
