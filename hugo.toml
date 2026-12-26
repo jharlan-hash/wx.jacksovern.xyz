@@ -1,7 +1,7 @@
-baseURL = "http://wx.jacksovern.xyz/"
+baseURL = "https://wx.jacksovern.xyz/"
 locale = "en-us"
 title = "Jack's Weather Resources"
-theme = ["accessible-minimalism", "hugo-shortcode-gallery"]
+theme = ["accessible-minimalism"]
 disableHugoGeneratorInject = true
 enableRobotsTXT = true
 
@@ -14,6 +14,3 @@ enableRobotsTXT = true
     name = "Posts"
     url = "/posts/"
     weight = 2
-
-[[module.imports]]
-path = "hugo-shortcode-gallery"

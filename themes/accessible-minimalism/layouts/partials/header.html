@@ -1,12 +1,25 @@
-<div class=parent text-align=center>
-    <a class=child href="/">Home</a>
-    <a class=child href="/posts/satellite_imagery">Satellite</a>
-    <a class=child href="/posts/forecasting">Forecasting</a>
-    <a class=child href="/posts/on-the-chase">On The Chase</a>
-    <a class=child href="/posts/radar">Radar</a>
-    <a class=child href="/posts/gallery">Gallery</a>
-    <a class=child href="/posts/publications">Publications</a>
-    <a class=child href="/posts/cheat_sheets">Cheat Sheets</a>
-</div>
-
-
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-title">
+      <a href="/">{{ .Site.Title }}</a>
+    </div>
+    <div class="masthead-sub">Personal Meteorology Reference &amp; Resource Index</div>
+  </div>
+</header>
+<nav class="navbar" aria-label="Primary navigation">
+  {{- $current := .RelPermalink -}}
+  {{- $items := slice
+    (dict "name" "Home" "url" "/")
+    (dict "name" "Satellite" "url" "/posts/satellite_imagery/")
+    (dict "name" "Forecasting" "url" "/posts/forecasting/")
+    (dict "name" "On The Chase" "url" "/posts/on-the-chase/")
+    (dict "name" "Radar" "url" "/posts/radar/")
+    (dict "name" "Gallery" "url" "/posts/gallery/")
+    (dict "name" "Publications" "url" "/posts/publications/")
+    (dict "name" "Cheat Sheets" "url" "/posts/cheat_sheets/")
+  -}}
+  {{- range $i, $item := $items -}}
+    {{- if gt $i 0 }}<span class="sep" aria-hidden="true">|</span>{{ end -}}
+    <a href="{{ $item.url }}"{{ if eq $current $item.url }} class="active" aria-current="page"{{ end }}>{{ $item.name }}</a>
+  {{- end -}}
+</nav>

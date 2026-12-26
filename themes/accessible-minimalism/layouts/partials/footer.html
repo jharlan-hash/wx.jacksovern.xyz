@@ -1,14 +1,10 @@
-<!-- <p><a name="nav-menu" id="nav-menu"><strong>Site menu</strong></a></p> -->
-<!---->
-<!-- <ul> -->
-<!--     {{ range .Site.Menus.main }} -->
-<!--     <li> -->
-<!--       <a href="{{ .URL }}"> -->
-<!--       {{ $text := print .Name | safeHTML }} -->
-<!--       {{ $text }} -->
-<!--       </a> -->
-<!--     </li> -->
-<!--     {{ end }} -->
-<!-- </ul> -->
-<!---->
-<!-- <p><a href="#">Back to top</a></p> -->
+<footer class="site-footer">
+  <hr />
+  <div class="footer-row">
+    <span class="mono">wx.jacksovern.xyz</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span class="mono">Last built {{ now.UTC.Format "2006-01-02 15:04 UTC" }}</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>

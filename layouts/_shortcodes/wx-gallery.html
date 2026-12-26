@@ -1,0 +1,64 @@
+{{- $pattern := .Get "glob" | default "images/*/*" -}}
+{{- $sortOrder := .Get "sortOrder" | default "asc" -}}
+{{- $items := resources.Match $pattern -}}
+{{- $images := slice -}}
+{{- $pdfs := slice -}}
+{{- range $res := sort $items "Name" $sortOrder -}}
+  {{- $ext := lower (path.Ext $res.Name) -}}
+  {{- if and (eq $res.ResourceType "image") (not (strings.HasSuffix $res.Name ".poster.jpg")) -}}
+    {{- $images = $images | append $res -}}
+  {{- else if eq $ext ".pdf" -}}
+    {{- $pdfs = $pdfs | append $res -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if gt (len $pdfs) 0 -}}
+<div class="wx-box">
+  <div class="wx-box-title">Downloadable PDF Reference Sheets</div>
+  <ul>
+    {{- range $pdf := $pdfs -}}
+      {{- $base := path.Base $pdf.Name -}}
+      {{- $stem := strings.TrimSuffix (path.Ext $base) $base -}}
+      {{- $label := replaceRE `[_-]+` " " $stem -}}
+      {{- $bytes := len $pdf.Content -}}
+      {{- $sizeLabel := printf "%.1f MB" (div (float $bytes) 1048576.0) -}}
+      <li>
+        <a href="{{ $pdf.RelPermalink }}">{{ $label }}</a>
+        <span class="mono">({{ $sizeLabel }} PDF)</span>
+      </li>
+    {{- end -}}
+  </ul>
+</div>
+{{- end -}}
+
+{{- if gt (len $images) 0 -}}
+{{- $labels := dict
+  "allhazardsdecchart" "All-Hazards Decision Chart"
+  "dual_pol_cc" "Dual-Pol Correlation Coefficient (CC)"
+  "dual_pol_zdr" "Dual-Pol Differential Reflectivity (ZDR)"
+  "ibwconsiderations" "IBW Considerations"
+  "storm-top-divergence-and-hail-size" "Storm-Top Divergence & Hail Size"
+  "vrot" "Rotational Velocity (Vrot)"
+-}}
+<div class="wx-gallery-grid">
+  {{- range $img := $images -}}
+    {{- $base := path.Base $img.Name -}}
+    {{- $stem := strings.TrimSuffix (path.Ext $base) $base -}}
+    {{- $label := index $labels $stem | default (replaceRE `[_-]+` " " $stem) -}}
+    {{- $meta := resources.GetMatch (printf "%s.meta" $img.Name) -}}
+    {{- if $meta -}}
+      {{- $md := $meta.Content | unmarshal -}}
+      {{- with $md.Title }}{{ $label = . }}{{ end -}}
+      {{- with $md.ImageDescription }}{{ $label = . }}{{ end -}}
+    {{- end -}}
+    {{- $rotated := $img.Filter images.AutoOrient -}}
+    {{- $thumb := $rotated.Fit "600x600 q85" -}}
+    <div class="wx-thumb">
+      <a href="{{ $img.RelPermalink }}">
+        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ $label }}" />
+        <div class="wx-thumb-caption">{{ $label }}</div>
+      </a>
+    </div>
+  {{- end -}}
+</div>
+{{- end -}}
