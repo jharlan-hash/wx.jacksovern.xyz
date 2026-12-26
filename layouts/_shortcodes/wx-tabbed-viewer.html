@@ -1,0 +1,75 @@
+{{- $tabs := slice
+  (dict "id" "qlcs" "short" "QLCS Radar" "label" "QLCS Composite Radar Loop" "path" "images/radar/qlcs-600-compfp.mp4")
+  (dict "id" "tor" "short" "Tornado" "label" "Tornado Radar Loop" "path" "images/radar/tdwx_torfp.mp4")
+  (dict "id" "ike" "short" "Hurricane Ike" "label" "Hurricane Ike Loop" "path" "images/satellite/ikefp.mp4")
+  (dict "id" "tpw" "short" "MIMIC-TPW" "label" "MIMIC-TPW Global Latest" "path" "images/satellite/mimictpw_global2_latestfp.mp4")
+-}}
+<div class="spc-viewer" id="spc-loop-viewer">
+  <div class="spc-viewer-tabs" role="tablist" aria-label="Featured radar and satellite loops">
+    {{- range $i, $t := $tabs -}}
+    <button type="button" class="spc-tab" role="tab" id="tab-{{ $t.id }}" aria-controls="panel-{{ $t.id }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-tab="{{ $t.id }}">{{ $t.short }}</button>
+    {{- end -}}
+  </div>
+  <div class="spc-viewer-body">
+    {{- range $i, $t := $tabs -}}
+      {{- $video := resources.GetMatch $t.path -}}
+      {{- if $video -}}
+        {{- $posterPath := printf "%s.poster.jpg" (strings.TrimSuffix (path.Ext $video.Name) $video.Name) -}}
+        {{- $poster := resources.GetMatch $posterPath -}}
+        {{- $bytes := len $video.Content -}}
+        {{- $sizeLabel := "" -}}
+        {{- if ge $bytes 1048576 -}}
+          {{- $sizeLabel = printf "%.1f MB" (div (float $bytes) 1048576.0) -}}
+        {{- else -}}
+          {{- $sizeLabel = printf "%.0f KB" (div (float $bytes) 1024.0) -}}
+        {{- end -}}
+        <div class="spc-panel{{ if eq $i 0 }} is-active{{ end }}" id="panel-{{ $t.id }}" role="tabpanel" aria-labelledby="tab-{{ $t.id }}">
+          <video controls loop muted playsinline preload="{{ if eq $i 0 }}metadata{{ else }}none{{ end }}"{{ if eq $i 0 }} autoplay{{ end }}{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }} aria-label="{{ $t.label }}">
+            <source src="{{ $video.RelPermalink }}" type="video/mp4" />
+            Your browser does not support inline video. <a href="{{ $video.RelPermalink }}">Download loop ({{ $sizeLabel }})</a>.
+          </video>
+          <div class="spc-panel-bar">
+            <span class="spc-panel-title">{{ $t.label }}</span>
+            <span class="mono muted">{{ $sizeLabel }} &middot; <a href="{{ $video.RelPermalink }}">MP4</a></span>
+          </div>
+        </div>
+      {{- end -}}
+    {{- end -}}
+  </div>
+  <div class="spc-viewer-index">
+    <a href="/posts/radar/">Radar loops</a>
+    <a href="/posts/satellite_imagery/">Satellite loops</a>
+    <a href="/posts/forecasting/">Models &amp; SPC</a>
+    <a href="/posts/cheat_sheets/">Cheat sheets</a>
+  </div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById("spc-loop-viewer");
+  if (!root) return;
+  var tabs = root.querySelectorAll(".spc-tab");
+  var panels = root.querySelectorAll(".spc-panel");
+  function activate(id) {
+    tabs.forEach(function(btn) {
+      btn.setAttribute("aria-selected", btn.getAttribute("data-tab") === id ? "true" : "false");
+    });
+    panels.forEach(function(panel) {
+      var active = panel.id === "panel-" + id;
+      panel.classList.toggle("is-active", active);
+      var vid = panel.querySelector("video");
+      if (vid) {
+        if (active) {
+          vid.play().catch(function(){});
+        } else {
+          vid.pause();
+        }
+      }
+    });
+  }
+  tabs.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      activate(btn.getAttribute("data-tab"));
+    });
+  });
+})();
+</script>

@@ -1,14 +1,30 @@
-<header class="masthead">
-  <div class="masthead-inner">
-    <div>
-      <div class="masthead-title">
-        <a href="/">{{ .Site.Title }}</a>
-      </div>
-      <div class="masthead-sub">self-taught meteorology links, loops, and notes</div>
-    </div>
-    <div class="masthead-clock mono" id="utc-clock" title="Current UTC time">{{ now.UTC.Format "2006-01-02 15:04 UTC" }}</div>
+<header class="util-bar">
+  <div class="util-clock mono">
+    Current time (UTC/Zulu): <strong id="utc-clock">{{ now.UTC.Format "2006-01-02 15:04:05" }}</strong>
+  </div>
+  <div class="util-links">
+    <a href="/posts/">Site Map</a>
+    <span class="util-sep" aria-hidden="true">|</span>
+    <a href="/index.xml">RSS</a>
+    <span class="util-sep" aria-hidden="true">|</span>
+    <a href="{{ .Site.Params.homeUrl | default "https://jacksovern.xyz/" }}">jacksovern.xyz</a>
   </div>
 </header>
+<div class="masthead">
+  <a class="masthead-brand" href="/">
+    <svg class="masthead-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="#0d4e97" />
+      <circle cx="20" cy="20" r="12" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7" />
+      <circle cx="20" cy="20" r="6" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7" />
+      <line x1="20" y1="20" x2="31" y2="10" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" />
+      <circle cx="20" cy="20" r="2.2" fill="#ffffff" />
+    </svg>
+    <span class="masthead-text">
+      <span class="masthead-title">{{ .Site.Title }}</span>
+      <span class="masthead-sub">Self-taught meteorology links, loops, and notes</span>
+    </span>
+  </a>
+</div>
 <nav class="navbar" aria-label="Primary navigation">
   {{- $current := .RelPermalink -}}
   {{- $items := slice
@@ -34,7 +50,7 @@
   function tick() {
     var d = new Date();
     el.textContent = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) + " " +
-      pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + ":" + pad(d.getUTCSeconds()) + " UTC";
+      pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + ":" + pad(d.getUTCSeconds());
   }
   tick();
   setInterval(tick, 1000);

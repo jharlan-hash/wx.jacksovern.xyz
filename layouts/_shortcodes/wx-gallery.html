@@ -1,5 +1,6 @@
 {{- $pattern := .Get "glob" | default "images/*/*" -}}
 {{- $sortOrder := .Get "sortOrder" | default "asc" -}}
+{{- $fitMode := .Get "fit" | default "contain" -}}
 {{- $items := resources.Match $pattern -}}
 {{- $images := slice -}}
 {{- $pdfs := slice -}}
@@ -14,20 +15,22 @@
 
 {{- if gt (len $pdfs) 0 -}}
 <div class="wx-box">
-  <div class="wx-box-title">Downloadable PDF Reference Sheets</div>
-  <ul>
-    {{- range $pdf := $pdfs -}}
-      {{- $base := path.Base $pdf.Name -}}
-      {{- $stem := strings.TrimSuffix (path.Ext $base) $base -}}
-      {{- $label := replaceRE `[_-]+` " " $stem -}}
-      {{- $bytes := len $pdf.Content -}}
-      {{- $sizeLabel := printf "%.1f MB" (div (float $bytes) 1048576.0) -}}
-      <li>
-        <a href="{{ $pdf.RelPermalink }}">{{ $label }}</a>
-        <span class="mono">({{ $sizeLabel }} PDF)</span>
-      </li>
-    {{- end -}}
-  </ul>
+  <div class="wx-box-title">PDF reference sheets</div>
+  <div class="wx-box-body">
+    <ul>
+      {{- range $pdf := $pdfs -}}
+        {{- $base := path.Base $pdf.Name -}}
+        {{- $stem := strings.TrimSuffix (path.Ext $base) $base -}}
+        {{- $label := replaceRE `[_-]+` " " $stem -}}
+        {{- $bytes := len $pdf.Content -}}
+        {{- $sizeLabel := printf "%.1f MB" (div (float $bytes) 1048576.0) -}}
+        <li>
+          <a href="{{ $pdf.RelPermalink }}">{{ $label }}</a>
+          <span class="mono muted">({{ $sizeLabel }} PDF)</span>
+        </li>
+      {{- end -}}
+    </ul>
+  </div>
 </div>
 {{- end -}}
 
@@ -53,9 +56,9 @@
     {{- end -}}
     {{- $rotated := $img.Filter images.AutoOrient -}}
     {{- $thumb := $rotated.Fit "600x600 q85" -}}
-    <div class="wx-thumb">
+    <div class="wx-thumb{{ if eq $fitMode "cover" }} is-photo{{ end }}">
       <a href="{{ $img.RelPermalink }}">
-        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ $label }}" />
+        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" decoding="async" alt="{{ $label }}" />
         <div class="wx-thumb-caption">{{ $label }}</div>
       </a>
     </div>

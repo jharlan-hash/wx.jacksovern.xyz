@@ -80,37 +80,41 @@ The stuff I actually keep open in another tab when I'm reading a discussion or t
 
 <div class="wx-cols">
   <div class="wx-box">
-    <div class="wx-box-title">Wind Speed</div>
-    <table class="wx-table">
-      <thead>
-        <tr><th>kt</th><th>mph</th><th>m/s</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="mono">15</td><td class="mono">17</td><td class="mono">8</td></tr>
-        <tr><td class="mono">25</td><td class="mono">29</td><td class="mono">13</td></tr>
-        <tr><td class="mono">35</td><td class="mono">40</td><td class="mono">18</td></tr>
-        <tr><td class="mono">50</td><td class="mono">58</td><td class="mono">26</td></tr>
-        <tr><td class="mono">65</td><td class="mono">75</td><td class="mono">33</td></tr>
-        <tr><td class="mono">100</td><td class="mono">115</td><td class="mono">51</td></tr>
-      </tbody>
-    </table>
-    <p class="muted mono" style="margin:6px 0 0;">mph &asymp; kt &times; 1.15 &middot; m/s &asymp; kt &times; 0.51</p>
+    <div class="wx-box-title">Wind speed</div>
+    <div class="wx-box-body">
+      <table class="wx-table">
+        <thead>
+          <tr><th>kt</th><th>mph</th><th>m/s</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">15</td><td class="mono">17</td><td class="mono">8</td></tr>
+          <tr><td class="mono">25</td><td class="mono">29</td><td class="mono">13</td></tr>
+          <tr><td class="mono">35</td><td class="mono">40</td><td class="mono">18</td></tr>
+          <tr><td class="mono">50</td><td class="mono">58</td><td class="mono">26</td></tr>
+          <tr><td class="mono">65</td><td class="mono">75</td><td class="mono">33</td></tr>
+          <tr><td class="mono">100</td><td class="mono">115</td><td class="mono">51</td></tr>
+        </tbody>
+      </table>
+      <p class="muted mono" style="margin:8px 0 0;">mph &asymp; kt &times; 1.15 &middot; m/s &asymp; kt &times; 0.51</p>
+    </div>
   </div>
   <div class="wx-box">
-    <div class="wx-box-title">Pressure &amp; Temperature</div>
-    <table class="wx-table">
-      <thead>
-        <tr><th>hPa (mb)</th><th>inHg</th><th>&deg;C &rarr; &deg;F</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="mono">1020</td><td class="mono">30.12</td><td class="mono">0 &rarr; 32</td></tr>
-        <tr><td class="mono">1013</td><td class="mono">29.92</td><td class="mono">10 &rarr; 50</td></tr>
-        <tr><td class="mono">1000</td><td class="mono">29.53</td><td class="mono">15 &rarr; 59</td></tr>
-        <tr><td class="mono">980</td><td class="mono">28.94</td><td class="mono">20 &rarr; 68</td></tr>
-        <tr><td class="mono">960</td><td class="mono">28.35</td><td class="mono">25 &rarr; 77</td></tr>
-        <tr><td class="mono">940</td><td class="mono">27.76</td><td class="mono">30 &rarr; 86</td></tr>
-      </tbody>
-    </table>
-    <p class="muted mono" style="margin:6px 0 0;">inHg &asymp; hPa &times; 0.02953 &middot; &deg;F = 1.8&deg;C + 32</p>
+    <div class="wx-box-title">Pressure and temperature</div>
+    <div class="wx-box-body">
+      <table class="wx-table">
+        <thead>
+          <tr><th>hPa (mb)</th><th>inHg</th><th>&deg;C &rarr; &deg;F</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">1020</td><td class="mono">30.12</td><td class="mono">0 &rarr; 32</td></tr>
+          <tr><td class="mono">1013</td><td class="mono">29.92</td><td class="mono">10 &rarr; 50</td></tr>
+          <tr><td class="mono">1000</td><td class="mono">29.53</td><td class="mono">15 &rarr; 59</td></tr>
+          <tr><td class="mono">980</td><td class="mono">28.94</td><td class="mono">20 &rarr; 68</td></tr>
+          <tr><td class="mono">960</td><td class="mono">28.35</td><td class="mono">25 &rarr; 77</td></tr>
+          <tr><td class="mono">940</td><td class="mono">27.76</td><td class="mono">30 &rarr; 86</td></tr>
+        </tbody>
+      </table>
+      <p class="muted mono" style="margin:8px 0 0;">inHg &asymp; hPa &times; 0.02953 &middot; &deg;F = 1.8&deg;C + 32</p>
+    </div>
   </div>
 </div>
