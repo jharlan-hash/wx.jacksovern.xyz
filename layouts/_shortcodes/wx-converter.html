@@ -1,0 +1,45 @@
+<div class="wx-box" id="wx-unit-converter">
+  <div class="wx-box-title">Quick converter</div>
+  <div class="wx-box-body">
+    <div class="conv-grid">
+      <div class="conv-row">
+        <span class="conv-label">Wind</span>
+        <label class="mono"><input type="number" step="any" data-conv="kt" value="50" /> kt</label>
+        <label class="mono"><input type="number" step="any" data-conv="mph" value="57.5" /> mph</label>
+        <label class="mono"><input type="number" step="any" data-conv="ms" value="25.7" /> m/s</label>
+      </div>
+      <div class="conv-row">
+        <span class="conv-label">Pressure</span>
+        <label class="mono"><input type="number" step="any" data-conv="hpa" value="1013.2" /> hPa</label>
+        <label class="mono"><input type="number" step="any" data-conv="inhg" value="29.92" /> inHg</label>
+      </div>
+      <div class="conv-row">
+        <span class="conv-label">Temp</span>
+        <label class="mono"><input type="number" step="any" data-conv="c" value="20" /> &deg;C</label>
+        <label class="mono"><input type="number" step="any" data-conv="f" value="68" /> &deg;F</label>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var box = document.getElementById("wx-unit-converter");
+  if (!box) return;
+  function get(name) { return box.querySelector('[data-conv="' + name + '"]'); }
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function r2(n) { return Math.round(n * 100) / 100; }
+
+  box.addEventListener("input", function(e) {
+    var k = e.target.getAttribute("data-conv");
+    var v = parseFloat(e.target.value);
+    if (!k || isNaN(v)) return;
+    if (k === "kt") { get("mph").value = r1(v * 1.15078); get("ms").value = r1(v * 0.514444); }
+    else if (k === "mph") { get("kt").value = r1(v / 1.15078); get("ms").value = r1(v * 0.44704); }
+    else if (k === "ms") { get("kt").value = r1(v / 0.514444); get("mph").value = r1(v / 0.44704); }
+    else if (k === "hpa") { get("inhg").value = r2(v * 0.02953); }
+    else if (k === "inhg") { get("hpa").value = r1(v / 0.02953); }
+    else if (k === "c") { get("f").value = r1(v * 1.8 + 32); }
+    else if (k === "f") { get("c").value = r1((v - 32) / 1.8); }
+  });
+})();
+</script>

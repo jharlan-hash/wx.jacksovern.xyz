@@ -8,6 +8,8 @@ description = "Meteorology links, radar/satellite loops, and cheat sheets I use 
   <p>All the links are sorted into categories above. I find them pretty useful, especially the <a href="/posts/cheat_sheets/">Cheat sheets</a> section. My <a href="/posts/gallery/">Gallery</a> is pretty lame, as I've never actually gone storm chasing.</p>
 </div>
 
+{{<spc-outlooks>}}
+
 <div class="spc-home-grid">
   {{<wx-tabbed-viewer>}}
   <div class="spc-rail">
@@ -51,10 +53,10 @@ description = "Meteorology links, radar/satellite loops, and cheat sheets I use 
 
 <div class="spc-trio">
   <div class="wx-box">
-    <div class="wx-box-title">LearnGen</div>
+    <div class="wx-box-title">LearnGen and ChaseSync</div>
     <div class="wx-box-body">
-      <p>My web app for practicing NWS warning polygons against archived radar and environment data</p>
-      <a href="/posts/learngen/">Read about LearnGen</a>
+      <p>NWS warning polygon practice app and chase-footage geolocation tool</p>
+      <a href="/posts/learngen/">Read about my weather projects</a>
     </div>
   </div>
   <div class="wx-box">
@@ -67,7 +69,7 @@ description = "Meteorology links, radar/satellite loops, and cheat sheets I use 
   <div class="wx-box">
     <div class="wx-box-title">Archives and reading</div>
     <div class="wx-box-body">
-      <p>Past events, IEM text products, Severe Weather 101, and MetEd courses</p>
+      <p>METAR lookup, past events, IEM text products, and Severe Weather 101</p>
       <div><a href="/posts/on-the-chase/">On the chase</a> &middot; <a href="/posts/publications/">Publications</a></div>
     </div>
   </div>

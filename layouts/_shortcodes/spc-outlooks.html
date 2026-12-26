@@ -1,0 +1,486 @@
+<section class="spc-outlook-box" id="spc-outlook-explorer" aria-label="SPC 8-day severe weather outlook">
+  <div class="spc-outlook-head">
+    <span class="spc-outlook-title">SPC severe outlook (Days 1&ndash;8)</span>
+    <span class="spc-alerts mono" id="spc-alerts-status">Checking active watches and MDs...</span>
+  </div>
+
+  <div class="spc-day-strip" id="spc-day-strip" role="tablist" aria-label="Outlook day selector">
+    {{- range $d := seq 1 8 -}}
+    <button type="button" class="spc-day-btn" role="tab" data-day="{{ $d }}" aria-selected="{{ if eq $d 1 }}true{{ else }}false{{ end }}">
+      <span class="spc-day-num">Day {{ $d }}</span>
+      <span class="spc-day-date mono" data-date-for="{{ $d }}">--</span>
+      <span class="spc-day-risk risk-none" data-risk-for="{{ $d }}">...</span>
+    </button>
+    {{- end -}}
+  </div>
+
+  <div class="spc-controls">
+    <button type="button" class="spc-ctrl-btn" id="spc-prev" aria-label="Previous outlook day">&larr; Prev</button>
+    <label class="spc-slider-wrap" for="spc-day-slider">
+      <span class="mono" id="spc-slider-label">Day 1</span>
+      <input type="range" id="spc-day-slider" min="1" max="8" step="1" value="1" aria-label="Outlook day slider" />
+    </label>
+    <button type="button" class="spc-ctrl-btn" id="spc-next" aria-label="Next outlook day">Next &rarr;</button>
+    <div class="spc-layer-group" id="spc-layer-group" aria-label="Outlook map layer"></div>
+  </div>
+
+  <div class="spc-outlook-body">
+    <div class="spc-outlook-map">
+      <a id="spc-map-link" href="https://www.spc.noaa.gov/products/outlook/day1otlk.html" target="_blank" rel="nofollow noopener noreferrer">
+        <img id="spc-map-img" src="https://www.spc.noaa.gov/products/outlook/day48prob.gif" alt="SPC Convective Outlook map" />
+      </a>
+      <div class="spc-map-meta mono muted" id="spc-map-meta">Loading live SPC outlook...</div>
+    </div>
+
+    <div class="spc-writeup-pane">
+      <div class="spc-writeup-bar">
+        <div>
+          <span class="spc-writeup-heading" id="spc-writeup-heading">Day 1 discussion</span>
+          <span class="mono muted" id="spc-writeup-meta"></span>
+        </div>
+        <div class="spc-writeup-actions">
+          <button type="button" class="spc-ctrl-btn" id="spc-raw-toggle" aria-pressed="false">Raw text</button>
+          <a class="spc-ext-link" id="spc-open-link" href="https://www.spc.noaa.gov/products/outlook/day1otlk.html" target="_blank" rel="nofollow noopener noreferrer">SPC page</a>
+        </div>
+      </div>
+      <div class="spc-writeup-content" id="spc-writeup-content">
+        <p class="muted">Loading SPC discussion...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="spc-md-drawer" id="spc-md-drawer" hidden></div>
+
+  <noscript>
+    <div class="wx-box-body">
+      JavaScript is off. Open SPC outlooks directly:
+      <a href="https://www.spc.noaa.gov/products/outlook/day1otlk.html">Day 1</a>,
+      <a href="https://www.spc.noaa.gov/products/outlook/day2otlk.html">Day 2</a>,
+      <a href="https://www.spc.noaa.gov/products/outlook/day3otlk.html">Day 3</a>,
+      <a href="https://www.spc.noaa.gov/products/outlook/day48otlk.html">Days 4-8</a>.
+    </div>
+  </noscript>
+</section>
+
+<script>
+(function(){
+  var root = document.getElementById("spc-outlook-explorer");
+  if (!root) return;
+
+  var useProxy = location.hostname === "wx.jacksovern.xyz";
+  var API = useProxy ? "/api/spc/" : "https://www.spc.noaa.gov/products/";
+  var SPC_IMG_BASE = "https://www.spc.noaa.gov/products/outlook/";
+
+  var state = {
+    day: 1,
+    layer: "cat",
+    raw: false,
+    days: {},
+    htmlCache: {}
+  };
+
+  var slider = document.getElementById("spc-day-slider");
+  var sliderLabel = document.getElementById("spc-slider-label");
+  var prevBtn = document.getElementById("spc-prev");
+  var nextBtn = document.getElementById("spc-next");
+  var layerGroup = document.getElementById("spc-layer-group");
+  var mapImg = document.getElementById("spc-map-img");
+  var mapLink = document.getElementById("spc-map-link");
+  var mapMeta = document.getElementById("spc-map-meta");
+  var writeupHeading = document.getElementById("spc-writeup-heading");
+  var writeupMeta = document.getElementById("spc-writeup-meta");
+  var writeupContent = document.getElementById("spc-writeup-content");
+  var rawToggle = document.getElementById("spc-raw-toggle");
+  var openLink = document.getElementById("spc-open-link");
+  var alertsEl = document.getElementById("spc-alerts-status");
+  var mdDrawer = document.getElementById("spc-md-drawer");
+  var dayButtons = Array.prototype.slice.call(root.querySelectorAll(".spc-day-btn"));
+
+  function riskInfo(day, features) {
+    if (!features || !features.length) {
+      return { text: day <= 3 ? "No Severe" : "No Area", cls: "risk-none", rank: 0, meta: null };
+    }
+    var meta = features[0].properties || {};
+    if (day <= 3) {
+      var best = { text: "No Severe", cls: "risk-none", rank: 0 };
+      var map = {
+        2: { text: "TSTM", cls: "risk-tstm", rank: 1 },
+        3: { text: "MRGL", cls: "risk-mrgl", rank: 2 },
+        4: { text: "SLGT", cls: "risk-slgt", rank: 3 },
+        5: { text: "ENH", cls: "risk-enh", rank: 4 },
+        6: { text: "MDT", cls: "risk-mdt", rank: 5 },
+        8: { text: "HIGH", cls: "risk-high", rank: 6 }
+      };
+      features.forEach(function(f) {
+        var dn = Number((f.properties || {}).DN || 0);
+        if (map[dn] && map[dn].rank > best.rank) best = map[dn];
+      });
+      best.meta = meta;
+      return best;
+    } else {
+      var maxDn = 0;
+      var label = "No Area";
+      features.forEach(function(f) {
+        var p = f.properties || {};
+        var dn = Number(p.DN || 0);
+        if (dn > maxDn) maxDn = dn;
+        if (p.LABEL && !maxDn) label = p.LABEL;
+      });
+      if (maxDn >= 30) return { text: maxDn + "%", cls: "risk-enh", rank: 4, meta: meta };
+      if (maxDn >= 15) return { text: maxDn + "%", cls: "risk-slgt", rank: 3, meta: meta };
+      var shortLabel = /predictability/i.test(label) ? "Low Pred." : "No Area";
+      return { text: shortLabel, cls: "risk-none", rank: 0, meta: meta };
+    }
+  }
+
+  function shortDate(iso, fallbackOffset) {
+    var d = iso ? new Date(iso) : new Date(Date.now() + fallbackOffset * 86400000);
+    if (isNaN(d.getTime())) return "--";
+    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    return days[d.getUTCDay()] + " " + (d.getUTCMonth() + 1) + "/" + d.getUTCDate();
+  }
+
+  function fetchText(path) {
+    return fetch(API + path).then(function(r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    });
+  }
+
+  function fetchJSON(path) {
+    return fetch(API + path).then(function(r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function parseOutlookHTML(day, html) {
+    var preMatch = html.match(/<pre[^>]*>([\s\S]*?)<\/pre>/i);
+    var rawText = "";
+    if (preMatch) {
+      var tmp = document.createElement("div");
+      tmp.innerHTML = preMatch[1];
+      rawText = (tmp.textContent || "").replace(/\r\n/g, "\n").trim();
+    }
+    var updatedMatch = html.match(/Updated:(?:&nbsp;|\s)*([^<(]+)/i);
+    var updated = updatedMatch ? updatedMatch[1].replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim() : "";
+
+    var images = {};
+    if (day <= 3) {
+      var cycleMatch = html.match(/show_tab\(['"]otlk_(\d{4})['"]\)/);
+      var cyc = cycleMatch ? cycleMatch[1] : "";
+      if (cyc) {
+        images.cat = "day" + day + "otlk_" + cyc + ".png";
+        if (day <= 2) {
+          images.torn = "day" + day + "probotlk_" + cyc + "_torn.png";
+          images.wind = "day" + day + "probotlk_" + cyc + "_wind.png";
+          images.hail = "day" + day + "probotlk_" + cyc + "_hail.png";
+        } else {
+          images.prob = "day3prob_" + cyc + ".png";
+        }
+      }
+    } else {
+      var c48 = html.match(/prob_(\d{4})\.png/);
+      var cyc48 = c48 ? c48[1] : "";
+      if (cyc48) {
+        for (var k = 4; k <= 8; k++) {
+          images["d" + k] = "day" + k + "prob_" + cyc48 + ".png";
+        }
+        images.d48 = "day48prob_" + cyc48 + ".gif";
+      } else {
+        for (var j = 4; j <= 8; j++) images["d" + j] = "day" + j + "prob.gif";
+        images.d48 = "day48prob.gif";
+      }
+    }
+    return { rawText: rawText, updated: updated, images: images };
+  }
+
+  function formatDiscussion(rawText) {
+    if (!rawText) return "<p class=\"muted\">Discussion text unavailable.</p>";
+    var lines = rawText.split("\n");
+    var header = { valid: "", forecaster: "", headline: "" };
+    var bodyLines = [];
+    var started = false;
+
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim();
+      if (!started) {
+        if (/^Valid\s+/i.test(ln)) { header.valid = ln; continue; }
+        if (/^\.\.\.SUMMARY\.\.\./i.test(ln) || /^\.\.\.DISCUSSION\.\.\./i.test(ln) || /^\.\.\.[A-Z]/.test(ln)) {
+          if (/^\.\.\.(NO SEVERE|THERE IS A)/i.test(ln)) {
+            header.headline = ln.replace(/^\.+|\.+$/g, "").trim();
+            continue;
+          }
+          started = true;
+          bodyLines.push(lines[i]);
+        }
+      } else {
+        if (/^CLICK TO GET\b/i.test(ln) || /^NOTE: THE NEXT/i.test(ln)) break;
+        if (/^\.\.[A-Za-z0-9/]+\.\.\s*\d{2}\/\d{2}\/\d{4}/.test(ln)) {
+          header.forecaster = ln.replace(/^\.\./, "").replace(/\.\./, " ").trim();
+          continue;
+        }
+        bodyLines.push(lines[i]);
+      }
+    }
+
+    var blocks = [];
+    var curPara = [];
+    function flushPara() {
+      if (curPara.length) {
+        blocks.push({ type: "p", text: curPara.join(" ").replace(/\s+/g, " ").trim() });
+        curPara = [];
+      }
+    }
+    for (var j = 0; j < bodyLines.length; j++) {
+      var t = bodyLines[j].trim();
+      if (!t) {
+        flushPara();
+        continue;
+      }
+      if (/^\.\.\.[^.]+.*\.{2,}$/.test(t)) {
+        flushPara();
+        blocks.push({ type: "h", text: t.replace(/^\.+|\.+$/g, "").trim() });
+        continue;
+      }
+      curPara.push(t);
+    }
+    flushPara();
+
+    function esc(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    var out = "";
+    if (header.headline) {
+      out += "<p class=\"spc-headline\">" + esc(header.headline) + "</p>";
+    }
+    blocks.forEach(function(b) {
+      if (b.type === "h") {
+        var title = b.text;
+        if (title === "SUMMARY") title = "Summary";
+        else if (title === "DISCUSSION") title = "Discussion";
+        out += "<h4>" + esc(title) + "</h4>";
+      } else {
+        out += "<p>" + esc(b.text) + "</p>";
+      }
+    });
+    if (header.forecaster) {
+      out += "<p class=\"mono muted\">Forecaster: " + esc(header.forecaster) + "</p>";
+    }
+    return out || "<pre class=\"spc-raw-pre\">" + esc(rawText) + "</pre>";
+  }
+
+  function renderLayers(day) {
+    var defs;
+    if (day <= 2) {
+      defs = [
+        { id: "cat", label: "Categorical" },
+        { id: "torn", label: "Tornado" },
+        { id: "wind", label: "Wind" },
+        { id: "hail", label: "Hail" }
+      ];
+    } else if (day === 3) {
+      defs = [
+        { id: "cat", label: "Categorical" },
+        { id: "prob", label: "Prob" }
+      ];
+    } else {
+      defs = [
+        { id: "day", label: "Day " + day },
+        { id: "d48", label: "Days 4-8" }
+      ];
+    }
+    var validIds = defs.map(function(x) { return x.id; });
+    if (validIds.indexOf(state.layer) === -1) state.layer = defs[0].id;
+
+    layerGroup.innerHTML = "";
+    defs.forEach(function(def) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "spc-layer-btn" + (state.layer === def.id ? " is-active" : "");
+      btn.textContent = def.label;
+      btn.setAttribute("aria-pressed", state.layer === def.id ? "true" : "false");
+      btn.addEventListener("click", function() {
+        state.layer = def.id;
+        renderCurrent();
+      });
+      layerGroup.appendChild(btn);
+    });
+  }
+
+  function getHtmlForDay(day) {
+    var key = day <= 3 ? "day" + day : "day48";
+    if (state.htmlCache[key]) return Promise.resolve(state.htmlCache[key]);
+    var path = day <= 3 ? "outlook/day" + day + "otlk.html" : "outlook/day48otlk.html";
+    return fetchText(path).then(function(html) {
+      var parsed = parseOutlookHTML(day, html);
+      state.htmlCache[key] = parsed;
+      return parsed;
+    });
+  }
+
+  function renderCurrent() {
+    var day = state.day;
+    slider.value = String(day);
+    sliderLabel.textContent = "Day " + day;
+    prevBtn.disabled = day <= 1;
+    nextBtn.disabled = day >= 8;
+
+    dayButtons.forEach(function(btn) {
+      var isSel = Number(btn.getAttribute("data-day")) === day;
+      btn.setAttribute("aria-selected", isSel ? "true" : "false");
+    });
+
+    renderLayers(day);
+
+    var spcPageUrl = day <= 3
+      ? "https://www.spc.noaa.gov/products/outlook/day" + day + "otlk.html"
+      : "https://www.spc.noaa.gov/products/outlook/day48otlk.html";
+    mapLink.href = spcPageUrl;
+    openLink.href = spcPageUrl;
+    writeupHeading.textContent = day <= 3 ? "Day " + day + " discussion" : "Days 4-8 discussion";
+
+    getHtmlForDay(day).then(function(parsed) {
+      var imgName = "";
+      if (day <= 3) {
+        imgName = parsed.images[state.layer] || parsed.images.cat || "";
+      } else {
+        imgName = state.layer === "d48" ? parsed.images.d48 : parsed.images["d" + day];
+      }
+      if (imgName) {
+        mapImg.src = SPC_IMG_BASE + imgName;
+        mapImg.alt = "SPC Day " + day + " " + state.layer + " outlook map";
+      }
+      var info = state.days[day];
+      var validStr = info && info.meta && info.meta.VALID_ISO
+        ? "Valid " + info.meta.VALID_ISO.slice(0, 10) + " 12Z"
+        : "";
+      mapMeta.textContent = [validStr, parsed.updated ? "Updated " + parsed.updated : ""].filter(Boolean).join(" | ") || "Live from spc.noaa.gov";
+      writeupMeta.textContent = info && info.meta && info.meta.FORECASTER ? " (" + info.meta.FORECASTER + ")" : "";
+
+      if (state.raw) {
+        var pre = document.createElement("pre");
+        pre.className = "spc-raw-pre";
+        pre.textContent = parsed.rawText || "Discussion text unavailable.";
+        writeupContent.innerHTML = "";
+        writeupContent.appendChild(pre);
+      } else {
+        writeupContent.innerHTML = formatDiscussion(parsed.rawText);
+      }
+    }).catch(function() {
+      mapMeta.textContent = "Could not load live SPC outlook. Open spc.noaa.gov directly.";
+      writeupContent.innerHTML = "<p class=\"muted\">Could not fetch SPC discussion right now. <a href=\"" + spcPageUrl + "\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Open on spc.noaa.gov</a>.</p>";
+    });
+  }
+
+  function setDay(d) {
+    d = Math.max(1, Math.min(8, Number(d) || 1));
+    state.day = d;
+    renderCurrent();
+  }
+
+  dayButtons.forEach(function(btn) {
+    btn.addEventListener("click", function() { setDay(btn.getAttribute("data-day")); });
+  });
+  slider.addEventListener("input", function() { setDay(slider.value); });
+  prevBtn.addEventListener("click", function() { setDay(state.day - 1); });
+  nextBtn.addEventListener("click", function() { setDay(state.day + 1); });
+  rawToggle.addEventListener("click", function() {
+    state.raw = !state.raw;
+    rawToggle.setAttribute("aria-pressed", state.raw ? "true" : "false");
+    rawToggle.textContent = state.raw ? "Formatted" : "Raw text";
+    renderCurrent();
+  });
+  root.addEventListener("keydown", function(e) {
+    if (e.target && e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); setDay(state.day - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); setDay(state.day + 1); }
+  });
+
+  // Load all 8 days' GeoJSON risk summaries in parallel so severe days jump out immediately
+  var highestDay = null;
+  var highestRank = 0;
+  var geoPromises = [1, 2, 3, 4, 5, 6, 7, 8].map(function(d) {
+    var p = d <= 3 ? "outlook/day" + d + "otlk_cat.nolyr.geojson" : "outlook/day" + d + "otlk_prob.nolyr.geojson";
+    return fetchJSON(p).then(function(gj) {
+      var info = riskInfo(d, gj && gj.features);
+      state.days[d] = info;
+      var dateEl = root.querySelector('[data-date-for="' + d + '"]');
+      var riskEl = root.querySelector('[data-risk-for="' + d + '"]');
+      if (dateEl) dateEl.textContent = shortDate(info.meta && info.meta.VALID_ISO, d - 1);
+      if (riskEl) {
+        riskEl.textContent = info.text;
+        riskEl.className = "spc-day-risk " + info.cls;
+      }
+      if (info.rank > highestRank && info.rank >= 2) {
+        highestRank = info.rank;
+        highestDay = d;
+      }
+    }).catch(function() {
+      var dateEl = root.querySelector('[data-date-for="' + d + '"]');
+      var riskEl = root.querySelector('[data-risk-for="' + d + '"]');
+      if (dateEl) dateEl.textContent = shortDate(null, d - 1);
+      if (riskEl) riskEl.textContent = "--";
+    });
+  });
+
+  Promise.all(geoPromises).then(function() {
+    var d1Iso = state.days[1] && state.days[1].meta && state.days[1].meta.VALID_ISO;
+    var baseMs = d1Iso ? new Date(d1Iso).getTime() : Date.now();
+    if (!isNaN(baseMs)) {
+      for (var d = 1; d <= 8; d++) {
+        var dateEl = root.querySelector('[data-date-for="' + d + '"]');
+        if (dateEl) dateEl.textContent = shortDate(new Date(baseMs + (d - 1) * 86400000).toISOString(), d - 1);
+      }
+    }
+    renderCurrent();
+  });
+
+  // Load live Watches & MDs RSS
+  Promise.all([
+    fetchText("spcwwrss.xml").catch(function() { return ""; }),
+    fetchText("spcmdrss.xml").catch(function() { return ""; })
+  ]).then(function(results) {
+    function parseItems(xml, kind) {
+      if (!xml) return [];
+      var doc = new DOMParser().parseFromString(xml, "application/xml");
+      var items = Array.prototype.slice.call(doc.querySelectorAll("item"));
+      return items.map(function(it) {
+        var title = (it.querySelector("title") || {}).textContent || "";
+        var link = (it.querySelector("link") || {}).textContent || "";
+        return { kind: kind, title: title.trim(), link: link.trim() };
+      }).filter(function(x) {
+        return x.title && !/No (watches|MDs) are (valid|in effect)/i.test(x.title);
+      });
+    }
+    var watches = parseItems(results[0], "Watch");
+    var mds = parseItems(results[1], "MD");
+    if (!watches.length && !mds.length) {
+      alertsEl.textContent = "Watches: 0 | MDs: 0";
+      return;
+    }
+    alertsEl.innerHTML = "";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "spc-alert-pill";
+    btn.textContent = "Active: " + watches.length + " watch" + (watches.length === 1 ? "" : "es") + ", " + mds.length + " MD" + (mds.length === 1 ? "" : "s");
+    btn.addEventListener("click", function() {
+      mdDrawer.hidden = !mdDrawer.hidden;
+    });
+    alertsEl.appendChild(btn);
+
+    var listHtml = "<div class=\"wx-box-title\">Active watches and mesoscale discussions</div><div class=\"wx-box-body\"><ul>";
+    watches.concat(mds).forEach(function(item) {
+      var safeTitle = item.title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      var safeLink = item.link.replace(/"/g, "&quot;");
+      listHtml += "<li><a href=\"" + safeLink + "\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">" + safeTitle + "</a></li>";
+    });
+    listHtml += "</ul></div>";
+    mdDrawer.innerHTML = listHtml;
+    mdDrawer.hidden = false;
+  });
+
+  renderCurrent();
+})();
+</script>

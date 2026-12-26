@@ -1,0 +1,74 @@
+<div class="wx-box" id="wx-metar-box">
+  <div class="wx-box-title">Quick METAR lookup</div>
+  <div class="wx-box-body">
+    <form class="metar-form" id="metar-form">
+      <label for="metar-icao" class="mono">Station (ICAO):</label>
+      <input type="text" id="metar-icao" value="KCID" maxlength="4" pattern="[A-Za-z0-9]{4}" autocomplete="off" aria-label="4-letter ICAO station code" />
+      <button type="submit" class="spc-ctrl-btn">Lookup</button>
+      <span class="metar-presets">
+        <button type="button" class="spc-layer-btn" data-icao="KCID">KCID</button>
+        <button type="button" class="spc-layer-btn" data-icao="KDVN">KDVN</button>
+        <button type="button" class="spc-layer-btn" data-icao="KDSM">KDSM</button>
+        <button type="button" class="spc-layer-btn" data-icao="KOUN">KOUN</button>
+        <button type="button" class="spc-layer-btn" data-icao="KICT">KICT</button>
+      </span>
+    </form>
+    <div id="metar-out" class="metar-out muted">Enter a 4-letter station ID and hit Lookup.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var form = document.getElementById("metar-form");
+  var input = document.getElementById("metar-icao");
+  var out = document.getElementById("metar-out");
+  if (!form || !input || !out) return;
+
+  function cToF(c) { return Math.round(c * 1.8 + 32); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function loadMetar(code) {
+    code = (code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (code.length !== 4) {
+      out.innerHTML = "<span class=\"muted\">Need a 4-character ICAO code (like KCID or KOUN).</span>";
+      return;
+    }
+    input.value = code;
+    out.innerHTML = "<span class=\"muted\">Loading " + esc(code) + "...</span>";
+    fetch("/api/metar?ids=" + encodeURIComponent(code) + "&format=json")
+      .then(function(r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function(arr) {
+        if (!arr || !arr.length) {
+          out.innerHTML = "<span class=\"muted\">No recent METAR found for " + esc(code) + ".</span>";
+          return;
+        }
+        var m = arr[0];
+        var wind = m.wspd != null
+          ? (m.wdir === "VRB" ? "VRB " : (m.wdir != null ? m.wdir + "&deg; at " : "")) + m.wspd + " kt" + (m.wgst ? " G" + m.wgst : "")
+          : "--";
+        var temp = m.temp != null ? m.temp + "&deg;C (" + cToF(m.temp) + "&deg;F)" : "--";
+        var dewp = m.dewp != null ? m.dewp + "&deg;C (" + cToF(m.dewp) + "&deg;F)" : "--";
+        var alt = m.altim != null ? (m.altim * 0.02953).toFixed(2) + " inHg (" + m.altim + " hPa)" : "--";
+        var vis = m.visib != null ? m.visib + " sm" : "--";
+        out.innerHTML =
+          "<div class=\"metar-raw mono\">" + esc(m.rawOb || "") + "</div>" +
+          "<div class=\"wx-table-wrap\"><table class=\"wx-table\"><thead><tr><th>Station</th><th>Temp / Dewpoint</th><th>Wind</th><th>Altimeter</th><th>Vis / Cat</th></tr></thead>" +
+          "<tbody><tr><td>" + esc(m.name || code) + "</td><td class=\"mono\">" + temp + " / " + dewp + "</td><td class=\"mono\">" + wind + "</td><td class=\"mono\">" + alt + "</td><td class=\"mono\">" + esc(vis) + " / " + esc(m.fltCat || "--") + "</td></tr></tbody></table></div>";
+      })
+      .catch(function() {
+        out.innerHTML = "<span class=\"muted\">Could not reach METAR feed. <a href=\"https://aviationweather.gov/data/metar/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Open Aviation Weather</a>.</span>";
+      });
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    loadMetar(input.value);
+  });
+  Array.prototype.slice.call(form.querySelectorAll("[data-icao]")).forEach(function(btn) {
+    btn.addEventListener("click", function() { loadMetar(btn.getAttribute("data-icao")); });
+  });
+  loadMetar("KCID");
+})();
+</script>

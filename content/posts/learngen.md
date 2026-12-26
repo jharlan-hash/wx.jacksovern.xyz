@@ -1,7 +1,7 @@
 +++
 draft = false
 title = 'LearnGen'
-description = "Web app I'm building to practice NWS warning polygons against archived radar and environment data"
+description = "NWS warning practice web app and ChaseSync footage geolocation tool"
 +++
 
 LearnGen is a desktop web app I'm building to practice being an NWS forecaster. You pick an archived storm event, watch the radar and environment data come in without knowing what happened ahead of time, and issue Tornado and Severe Thunderstorm warning polygons. The forecasts are graded, and the storms thankfully aren't real.
@@ -94,3 +94,15 @@ Formula: `S = 100 * R * (1 - Phi) + G`
     </tbody>
   </table>
 </div>
+
+## ChaseSync (companion tool)
+
+ChaseSync is a local tool I'm building to reconstruct where, when, and which way storm-chase footage was filmed. You scrub a video frame by frame, pin the camera on a map where you know the spot, add heading and UTC time anchors, and export a `.chasesync.json` file that LearnGen can play back synced with the Debrief timeline.
+
+It refuses to guess past what you told it:
+
+- Measured position at an anchor (solid green marker)
+- Derived position between anchors, shown as the 30 m/s reachable area (hollow amber marker, no straight-line guess)
+- Unknown whenever that reachable area gets wider than 2 km (no marker shown)
+
+Everything stays local on disk (Python 3.11+, `uv`, `ffprobe`, local web UI) and videos are referenced by path and SHA-256 instead of being uploaded.

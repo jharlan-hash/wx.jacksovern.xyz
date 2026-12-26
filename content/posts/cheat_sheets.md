@@ -76,6 +76,8 @@ description = "Reference PDFs, dual-pol charts, SPC risk levels, EF scale, and u
 
 ## Unit conversions
 
+{{<wx-converter>}}
+
 <div class="spc-trio">
   <div class="wx-box">
     <div class="wx-box-title">Wind speed</div>
