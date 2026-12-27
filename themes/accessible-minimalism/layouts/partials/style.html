@@ -1212,6 +1212,42 @@
     border: 1px solid var(--border);
   }
 
+  /* NWS Area Forecast Discussion reader */
+  .afd-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .afd-form input[type="text"] {
+    width: 56px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text);
+    background-color: var(--surface);
+  }
+
+  .afd-content {
+    max-height: 320px;
+  }
+
+  .radar-live-viewer {
+    margin: 12px 0 16px;
+  }
+
+  .radar-live-img {
+    width: 100%;
+    max-height: 540px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+  }
+
   @media (max-width: 780px) {
     .spc-day-strip {
       grid-template-columns: repeat(4, minmax(0, 1fr));

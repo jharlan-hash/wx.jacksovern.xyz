@@ -1,0 +1,36 @@
+<div class="spc-viewer radar-live-viewer" id="wx-radar-live">
+  <div class="spc-viewer-tabs" role="tablist" aria-label="Live NWS radar region">
+    <button type="button" class="spc-tab" role="tab" aria-selected="true" data-src="https://radar.weather.gov/ridge/standard/CONUS-LARGE_loop.gif" data-cap="NWS CONUS base reflectivity loop" data-w="3400" data-h="1600">CONUS</button>
+    <button type="button" class="spc-tab" role="tab" aria-selected="false" data-src="https://radar.weather.gov/ridge/standard/UPPERMISSVLY_loop.gif" data-cap="Upper Mississippi Valley radar loop" data-w="600" data-h="571">Upper Miss. Valley</button>
+    <button type="button" class="spc-tab" role="tab" aria-selected="false" data-src="https://radar.weather.gov/ridge/standard/CENTGRLAKES_loop.gif" data-cap="Central Great Lakes radar loop" data-w="600" data-h="571">Central Great Lakes</button>
+    <button type="button" class="spc-tab" role="tab" aria-selected="false" data-src="https://radar.weather.gov/ridge/standard/KDVN_loop.gif" data-cap="KDVN (Quad Cities) base reflectivity loop" data-w="600" data-h="550">KDVN (Quad Cities)</button>
+  </div>
+  <div class="spc-viewer-body">
+    <a href="https://radar.weather.gov/" target="_blank" rel="nofollow noopener noreferrer">
+      <img id="wx-radar-live-img" class="radar-live-img" src="https://radar.weather.gov/ridge/standard/CONUS-LARGE_loop.gif" width="3400" height="1600" loading="lazy" decoding="async" alt="NWS CONUS base reflectivity loop" />
+    </a>
+    <div class="wx-live-cap">
+      <span class="wx-caption-title" id="wx-radar-live-cap">NWS CONUS base reflectivity loop</span>
+      <span class="mono muted">live from radar.weather.gov</span>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById("wx-radar-live");
+  if (!root) return;
+  var tabs = Array.prototype.slice.call(root.querySelectorAll(".spc-tab"));
+  var img = document.getElementById("wx-radar-live-img");
+  var cap = document.getElementById("wx-radar-live-cap");
+  tabs.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      tabs.forEach(function(b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      img.src = btn.getAttribute("data-src");
+      img.width = Number(btn.getAttribute("data-w")) || 600;
+      img.height = Number(btn.getAttribute("data-h")) || 571;
+      img.alt = btn.getAttribute("data-cap");
+      cap.textContent = btn.getAttribute("data-cap");
+    });
+  });
+})();
+</script>

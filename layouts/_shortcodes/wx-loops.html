@@ -6,8 +6,11 @@
   "qlcs-600-compfp" "QLCS Composite Radar Loop"
   "tdwx_torfp" "Tornado Radar Loop"
   "Edouard_1-2Sep26_KLCH" "Hurricane Edouard (KLCH, Sep 1&ndash;2)"
-  "ikefp" "Hurricane Ike Loop"
+  "highmore_sd_29jun26" "Highmore, SD Mini-Derecho (131.3 mph, Jun 29, 2026)"
+  "ikefp" "Hurricane Ike (CIMSS Microwave)"
   "mimictpw_global2_latestfp" "MIMIC-TPW Global Latest"
+  "tempo_no2_loop" "NASA TEMPO Tropospheric NO2"
+  "omps_aerosol_jul26" "NOAA-20 OMPS UV Aerosol Index (Jul 2026)"
 -}}
 {{- if $heading }}
 <h2>{{ $heading }}</h2>
@@ -26,6 +29,10 @@
     {{- else -}}
       {{- $sizeLabel = printf "%.0f KB" (div (float $bytes) 1024.0) -}}
     {{- end -}}
+    {{- $metaLabel := $sizeLabel -}}
+    {{- if eq $stem "mimictpw_global2_latestfp" -}}
+      {{- $metaLabel = "Auto-updated" -}}
+    {{- end -}}
     <div class="wx-card">
       <video controls loop muted playsinline preload="metadata"{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }} aria-label="{{ $label | plainify }}">
         <source src="{{ $video.RelPermalink }}" type="video/mp4" />
@@ -33,7 +40,7 @@
       </video>
       <div class="wx-caption">
         <span class="wx-caption-title">{{ $label | safeHTML }}</span>
-        <span class="mono muted">{{ $sizeLabel }} &middot; <a href="{{ $video.RelPermalink }}">MP4</a></span>
+        <span class="mono muted">{{ $metaLabel }} &middot; <a href="{{ $video.RelPermalink }}">MP4</a></span>
       </div>
     </div>
   {{- end -}}

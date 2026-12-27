@@ -10,6 +10,8 @@ description = "Meteorology links, radar/satellite loops, and cheat sheets I use 
 
 {{<spc-outlooks>}}
 
+{{<nws-afd>}}
+
 <div class="spc-home-grid">
   {{<wx-tabbed-viewer>}}
   <div class="spc-rail">

@@ -1,0 +1,205 @@
+<section class="wx-box afd-box" id="nws-afd-reader" aria-label="NWS Area Forecast Discussion">
+  <div class="spc-outlook-head">
+    <span class="spc-outlook-title">NWS Area Forecast Discussion (AFD)</span>
+    <span class="spc-alerts" id="afd-issued">Loading DVN...</span>
+  </div>
+
+  <div class="spc-controls">
+    <div class="spc-layer-group" id="afd-presets" aria-label="WFO quick picks">
+      <button type="button" class="spc-layer-btn is-active" data-wfo="DVN">DVN (Quad Cities)</button>
+      <button type="button" class="spc-layer-btn" data-wfo="DMX">DMX (Des Moines)</button>
+      <button type="button" class="spc-layer-btn" data-wfo="OAX">OAX (Omaha)</button>
+      <button type="button" class="spc-layer-btn" data-wfo="OUN">OUN (Norman)</button>
+      <button type="button" class="spc-layer-btn" data-wfo="ICT">ICT (Wichita)</button>
+      <button type="button" class="spc-layer-btn" data-wfo="LOT">LOT (Chicago)</button>
+    </div>
+    <form class="afd-form" id="afd-form">
+      <label for="afd-wfo-input" class="muted">WFO:</label>
+      <input type="text" id="afd-wfo-input" value="DVN" maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" aria-label="3-letter NWS WFO code" />
+      <button type="submit" class="spc-ctrl-btn">Load</button>
+    </form>
+  </div>
+
+  <div class="spc-writeup-bar">
+    <div>
+      <span class="spc-writeup-heading" id="afd-heading">WFO DVN discussion</span>
+      <span class="muted" id="afd-office"></span>
+    </div>
+    <div class="spc-writeup-actions">
+      <button type="button" class="spc-ctrl-btn" id="afd-raw-toggle" aria-pressed="false">Raw text</button>
+      <a class="spc-ext-link" id="afd-ext-link" href="https://forecast.weather.gov/product.php?site=DVN&amp;issuedby=DVN&amp;product=AFD" target="_blank" rel="nofollow noopener noreferrer">weather.gov</a>
+    </div>
+  </div>
+
+  <div class="spc-writeup-content afd-content" id="afd-content">
+    <p class="muted">Loading latest Area Forecast Discussion...</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root = document.getElementById("nws-afd-reader");
+  if (!root) return;
+
+  var useProxy = location.hostname === "wx.jacksovern.xyz";
+  var API = useProxy ? "/api/nws/" : "https://api.weather.gov/";
+
+  var state = { wfo: "DVN", raw: false, cache: {} };
+  var issuedEl = document.getElementById("afd-issued");
+  var headingEl = document.getElementById("afd-heading");
+  var officeEl = document.getElementById("afd-office");
+  var contentEl = document.getElementById("afd-content");
+  var rawBtn = document.getElementById("afd-raw-toggle");
+  var extLink = document.getElementById("afd-ext-link");
+  var form = document.getElementById("afd-form");
+  var input = document.getElementById("afd-wfo-input");
+  var presetBtns = Array.prototype.slice.call(root.querySelectorAll("[data-wfo]"));
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function titleSection(raw) {
+    var s = raw.replace(/^\.+|\.+$/g, "").trim();
+    if (!s) return "";
+    if (/^[A-Z0-9 /\-()]+$/.test(s)) {
+      return s.charAt(0) + s.slice(1).toLowerCase().replace(/\b(nws|spc|wpc|dvn|dmx|utc|cst|cdt|est|edt|mst|mdt|pst|pdt|ifr|mvfr|vfr|llws|cape|srh)\b/gi, function(m){ return m.toUpperCase(); });
+    }
+    return s;
+  }
+
+  function formatAfd(text) {
+    if (!text) return "<p class=\"muted\">Discussion text unavailable.</p>";
+    var lines = text.replace(/\r\n/g, "\n").split("\n");
+    var blocks = [];
+    var curPara = [];
+    var curType = "p";
+    var inBody = false;
+
+    function flush() {
+      if (curPara.length) {
+        blocks.push({ type: curType, text: curPara.join(" ").replace(/\s+/g, " ").trim() });
+        curPara = [];
+        curType = "p";
+      }
+    }
+
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim();
+      if (!inBody) {
+        if (/^\.[A-Z][A-Z0-9 /\-()]{2,}\.\.\./.test(ln) || /^&&$/.test(ln)) {
+          inBody = true;
+        } else {
+          continue;
+        }
+      }
+      if (/^\$\$/.test(ln)) { flush(); break; }
+      if (/^&&$/.test(ln) || /^Issued at /i.test(ln)) { flush(); continue; }
+      if (!ln) { flush(); continue; }
+      if (/^\.[A-Z][A-Z0-9 /\-()]{2,}\.\.\./.test(ln)) {
+        flush();
+        var parts = ln.split("...");
+        blocks.push({ type: "h", text: titleSection(parts[0]) });
+        var rest = parts.slice(1).join("...").trim();
+        if (rest) { curType = "p"; curPara.push(rest); }
+        continue;
+      }
+      if (/^[-*]\s+/.test(ln)) {
+        flush();
+        curType = "li";
+        curPara.push(ln.replace(/^[-*]\s+/, ""));
+        continue;
+      }
+      curPara.push(ln);
+    }
+    flush();
+
+    if (!blocks.length) return "<pre class=\"spc-raw-pre\">" + esc(text) + "</pre>";
+
+    var html = "";
+    var inList = false;
+    blocks.forEach(function(b) {
+      if (b.type === "li") {
+        if (!inList) { html += "<ul>"; inList = true; }
+        html += "<li>" + esc(b.text) + "</li>";
+      } else {
+        if (inList) { html += "</ul>"; inList = false; }
+        if (b.type === "h") html += "<h4>" + esc(b.text) + "</h4>";
+        else html += "<p>" + esc(b.text) + "</p>";
+      }
+    });
+    if (inList) html += "</ul>";
+    return html;
+  }
+
+  function renderData(wfo, data) {
+    headingEl.textContent = "WFO " + wfo + " discussion";
+    officeEl.textContent = data.issuingOffice ? " (" + data.issuingOffice + ")" : "";
+    issuedEl.textContent = data.issuanceTime ? "Issued " + data.issuanceTime.replace("T", " ").slice(0, 16) + " UTC" : "Live from weather.gov";
+    extLink.href = "https://forecast.weather.gov/product.php?site=" + encodeURIComponent(wfo) + "&issuedby=" + encodeURIComponent(wfo) + "&product=AFD";
+
+    if (state.raw) {
+      var pre = document.createElement("pre");
+      pre.className = "spc-raw-pre";
+      pre.textContent = data.productText || "";
+      contentEl.innerHTML = "";
+      contentEl.appendChild(pre);
+    } else {
+      contentEl.innerHTML = formatAfd(data.productText || "");
+    }
+  }
+
+  function loadWfo(wfo) {
+    wfo = (wfo || "DVN").trim().toUpperCase().replace(/[^A-Z]/g, "");
+    if (wfo.length !== 3) return;
+    state.wfo = wfo;
+    input.value = wfo;
+    presetBtns.forEach(function(btn) {
+      var active = btn.getAttribute("data-wfo") === wfo;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    if (state.cache[wfo]) {
+      renderData(wfo, state.cache[wfo]);
+      return;
+    }
+
+    issuedEl.textContent = "Loading " + wfo + "...";
+    contentEl.innerHTML = "<p class=\"muted\">Loading latest AFD for " + esc(wfo) + "...</p>";
+
+    fetch(API + "products/types/AFD/locations/" + wfo)
+      .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(list) {
+        var items = list && list["@graph"];
+        if (!items || !items.length || !items[0].id) throw new Error("No AFD");
+        return fetch(API + "products/" + items[0].id);
+      })
+      .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(prod) {
+        state.cache[wfo] = prod;
+        if (state.wfo === wfo) renderData(wfo, prod);
+      })
+      .catch(function() {
+        issuedEl.textContent = "Unavailable";
+        contentEl.innerHTML = "<p class=\"muted\">Could not load AFD for " + esc(wfo) + ". <a href=\"https://forecast.weather.gov/product.php?site=" + encodeURIComponent(wfo) + "&issuedby=" + encodeURIComponent(wfo) + "&product=AFD\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">Open on weather.gov</a>.</p>";
+      });
+  }
+
+  presetBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() { loadWfo(btn.getAttribute("data-wfo")); });
+  });
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    loadWfo(input.value);
+  });
+  rawBtn.addEventListener("click", function() {
+    state.raw = !state.raw;
+    rawBtn.setAttribute("aria-pressed", state.raw ? "true" : "false");
+    rawBtn.textContent = state.raw ? "Formatted" : "Raw text";
+    if (state.cache[state.wfo]) renderData(state.wfo, state.cache[state.wfo]);
+  });
+
+  loadWfo("DVN");
+})();
+</script>

@@ -13,7 +13,7 @@ description = "GOES live views, ABI band table, microwave/TPW tools, archives, a
         <li><a href="https://rammb-slider.cira.colostate.edu/" target="_blank" rel="nofollow noopener noreferrer">RAMMB SLIDER</a> (live GOES and Himawari)</li>
         <li><a href="https://weather.cod.edu/satrad/" target="_blank" rel="nofollow noopener noreferrer">College of DuPage SatRad</a></li>
         <li><a href="https://realearth.ssec.wisc.edu/" target="_blank" rel="nofollow noopener noreferrer">SSEC RealEarth</a></li>
-        <li><a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="nofollow noopener noreferrer">NASA Worldview</a> (polar-orbiting RGBs)</li>
+        <li><a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="nofollow noopener noreferrer">NASA Worldview</a> (TEMPO, OMPS, TROPOMI, VIIRS)</li>
         <li><a href="https://tropic.ssec.wisc.edu/real-time/mimtc2/tc.shtml" target="_blank" rel="nofollow noopener noreferrer">Morphed Integrated Microwave Imagery at CIMSS</a></li>
         <li><a href="https://tropic.ssec.wisc.edu/real-time/mtpw2/product.php?color_type=tpw_nrl_colors&prod=global2&timespan=24hrs&anim=anigf" target="_blank" rel="nofollow noopener noreferrer">MIMIC-Total Precipitable Water</a></li>
       </ul>

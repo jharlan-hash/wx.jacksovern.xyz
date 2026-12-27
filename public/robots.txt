@@ -1,3 +1,4 @@
 User-agent: *
+Allow: /
 
-http://localhost:1313/sitemap.xml
+Sitemap: https://wx.jacksovern.xyz/sitemap.xml
