@@ -1,1 +1,27 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>https://wx.jacksovern.xyz/</loc></url><url><loc>https://wx.jacksovern.xyz/posts/cheat_sheets/</loc></url><url><loc>https://wx.jacksovern.xyz/posts/forecasting/</loc></url><url><loc>https://wx.jacksovern.xyz/posts/gallery/</loc></url><url><loc>https://wx.jacksovern.xyz/posts/learngen/</loc></url><url><loc>https://wx.jacksovern.xyz/posts/on-the-chase/</loc></url><url><loc>https://wx.jacksovern.xyz/posts/</loc></url><url><loc>https://wx.jacksovern.xyz/posts/publications/</loc></url><url><loc>https://wx.jacksovern.xyz/posts/radar/</loc></url><url><loc>https://wx.jacksovern.xyz/posts/satellite_imagery/</loc></url></urlset>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jacksovern.xyz/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/cheat_sheets/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/forecasting/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/gallery/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/learngen/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/on-the-chase/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/publications/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/radar/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/satellite_imagery/</loc>
+  </url><url>
+    <loc>https://jacksovern.xyz/posts/server/</loc>
+  </url>
+</urlset>

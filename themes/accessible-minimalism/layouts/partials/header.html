@@ -6,18 +6,19 @@
     <a href="/posts/">All sections</a>
     <span class="util-sep" aria-hidden="true">|</span>
     <a href="/index.xml">RSS</a>
-    <span class="util-sep" aria-hidden="true">|</span>
-    <a href="{{ .Site.Params.homeUrl | default "https://jacksovern.xyz/" }}">jacksovern.xyz</a>
   </div>
 </header>
 <div class="masthead">
   <a class="masthead-brand" href="/"><span class="masthead-title">{{ .Site.Title }}</span></a>
+  <pre class="masthead-cat" role="img" aria-label="A sleeping cat, ASCII art by Felix Lee">       |\      _,,,---,,_
+ZZZzz /,`.-'`'    -.  ;-;;,_
+     |,4-  ) )-,_. ,\ (  `'-'
+    '---''(_/--'  `-'\_)  Felix Lee</pre>
 </div>
 <nav class="navbar" aria-label="Primary navigation">
   {{- $current := .RelPermalink -}}
   {{- $items := slice
     (dict "name" "Home" "url" "/")
-    (dict "name" "LearnGen" "url" "/posts/learngen/")
     (dict "name" "Satellite" "url" "/posts/satellite_imagery/")
     (dict "name" "Forecasting" "url" "/posts/forecasting/")
     (dict "name" "On the chase" "url" "/posts/on-the-chase/")

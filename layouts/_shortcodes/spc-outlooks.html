@@ -67,7 +67,7 @@
   var root = document.getElementById("spc-outlook-explorer");
   if (!root) return;
 
-  var useProxy = location.hostname === "wx.jacksovern.xyz";
+  var useProxy = /(^|\.)jacksovern\.xyz$/.test(location.hostname);
   var API = useProxy ? "/api/spc/" : "https://www.spc.noaa.gov/products/";
   var SPC_IMG_BASE = "https://www.spc.noaa.gov/products/outlook/";
 
@@ -354,7 +354,7 @@
       }
       var info = state.days[day];
       var validStr = info && info.meta && info.meta.VALID_ISO
-        ? "Valid " + info.meta.VALID_ISO.slice(0, 10) + " 12Z"
+        ? "Valid " + info.meta.VALID_ISO.slice(0, 13).replace("T", " ") + "Z"
         : "";
       mapMeta.textContent = [validStr, parsed.updated ? "Updated " + parsed.updated : ""].filter(Boolean).join(" | ") || "Live from spc.noaa.gov";
       writeupMeta.textContent = info && info.meta && info.meta.FORECASTER ? " (" + info.meta.FORECASTER + ")" : "";
@@ -426,8 +426,9 @@
   });
 
   Promise.all(geoPromises).then(function() {
-    var d1Iso = state.days[1] && state.days[1].meta && state.days[1].meta.VALID_ISO;
-    var baseMs = d1Iso ? new Date(d1Iso).getTime() : Date.now();
+    // Outlook days run 12Z-12Z, so evening updates (valid 01Z) still belong to the day before they expire
+    var d1Iso = state.days[1] && state.days[1].meta && state.days[1].meta.EXPIRE_ISO;
+    var baseMs = d1Iso ? new Date(d1Iso).getTime() - 86400000 : Date.now();
     if (!isNaN(baseMs)) {
       for (var d = 1; d <= 8; d++) {
         var dateEl = root.querySelector('[data-date-for="' + d + '"]');

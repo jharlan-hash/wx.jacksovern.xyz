@@ -1,0 +1,68 @@
+{{- $current := .RelPermalink -}}
+<aside class="sidebar" aria-label="Site sidebar">
+  <section>
+    <h2>Me</h2>
+    <ul>
+      <li><a href="/posts/publications/#aer-lab-at-the-university-of-iowa">AER lab</a></li>
+      <li><a href="https://github.com/jharlan-hash" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Projects</h2>
+    <ul>
+      <li><a href="/posts/learngen/"{{ if eq $current "/posts/learngen/" }} aria-current="page"{{ end }}>LearnGen</a></li>
+      <li><a href="/posts/learngen/#chasesync-companion-tool">ChaseSync</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>This server</h2>
+    <ul>
+      <li>Uptime <span data-stat="uptime">--</span></li>
+      <li>Memory <span data-stat="mem_pct" data-unit="%">--</span></li>
+      <li>Disk <span data-stat="disk_pct" data-unit="%">--</span></li>
+      <li>Media disk <span data-stat="media_pct" data-unit="%">--</span></li>
+      <li>Containers <span data-stat="containers">--</span></li>
+      <li><a href="/posts/server/"{{ if eq $current "/posts/server/" }} aria-current="page"{{ end }}>Look inside</a></li>
+    </ul>
+  </section>
+  <section id="services" hidden>
+    <h2>Services</h2>
+    <ul></ul>
+  </section>
+</aside>
+<script>
+(function(){
+  function getJSON(url) {
+    return fetch(url, { cache: "no-store" }).then(function(r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  getJSON("/live/stats.json").then(function(s) {
+    document.querySelectorAll("[data-stat]").forEach(function(el) {
+      var v = s[el.dataset.stat];
+      if (v === undefined) return;
+      if (el.tagName === "METER") el.value = v;
+      else el.textContent = v + (el.dataset.unit || "");
+    });
+  }).catch(function() {});
+
+  // Only resolves on my tailnet. Everyone else never sees the list.
+  getJSON("https://home.lan.jacksovern.xyz/services.json").then(function(list) {
+    var box = document.getElementById("services");
+    list.forEach(function(s) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      var st = document.createElement("span");
+      a.href = s.url;
+      a.textContent = s.name;
+      st.textContent = s.up ? "up" : "down";
+      st.className = s.up ? "svc-up" : "svc-down";
+      li.append(a, st);
+      box.querySelector("ul").append(li);
+    });
+    box.hidden = false;
+  }).catch(function() {});
+})();
+</script>

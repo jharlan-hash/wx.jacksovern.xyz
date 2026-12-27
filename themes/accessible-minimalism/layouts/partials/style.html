@@ -1379,6 +1379,200 @@
     }
   }
 
+  /* Sidebar layout. The sidebar follows main in the DOM so phones get the weather first. */
+  .page {
+    max-width: 1160px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .layout > .content {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    background-color: var(--surface-subtle);
+    border-right: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .sidebar h2 {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 12px;
+    background-color: var(--surface-bar);
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar section:first-child h2 {
+    border-top: 0;
+  }
+
+  .sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+  }
+
+  .sidebar li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 12px;
+  }
+
+  .sidebar li span {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sidebar a[aria-current] {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .svc-up {
+    color: #2f6d31;
+  }
+
+  .svc-down {
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 8px 32px;
+  }
+
+  .masthead-cat {
+    margin: 0;
+    font: 11px/12px "Courier New", Courier, monospace;
+    color: var(--accent);
+  }
+
+  /* Let the link boxes grow so the last row is not clipped */
+  .spc-rail .wx-box {
+    flex: 1 0 auto;
+  }
+
+  /* Server tour */
+  .tour-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .tour-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border);
+  }
+
+  .tour-svg text {
+    font: 600 12px Arial, Helvetica, sans-serif;
+    fill: #fff;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .tour-svg [data-part] {
+    cursor: pointer;
+  }
+
+  .tour-svg [data-part].on .hl {
+    stroke: #ffcf33;
+    stroke-width: 4;
+  }
+
+  .tour-panel {
+    transition: transform 500ms var(--ease), opacity 500ms var(--ease);
+  }
+
+  .tour-open .tour-panel {
+    transform: translate(-60px, 24px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .tour-text h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  .tour-text dl {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    margin: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .tour-text dt,
+  .tour-text dd {
+    margin: 0;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tour-text dt {
+    color: var(--text-muted);
+  }
+
+  .tour-text meter {
+    width: 100%;
+    height: 16px;
+  }
+
+  @media (max-width: 780px) {
+    .layout,
+    .tour-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .layout > .content,
+    .sidebar {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .sidebar {
+      border-right: 0;
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .masthead {
+      gap: 12px;
+    }
+
+    .masthead-cat {
+      font-size: 6px;
+      line-height: 7px;
+    }
+  }
+
+  @media print {
+    .sidebar,
+    .masthead-cat {
+      display: none;
+    }
+
+    .layout {
+      display: block;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       transition-duration: 0.01ms !important;

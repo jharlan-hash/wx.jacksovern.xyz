@@ -1,0 +1,132 @@
+{{- $parts := slice
+  (dict "tab" "The box" "title" "Lenovo ideacentre 510A" "text" "This is the computer you're reading this from. It's a desktop, not a server." "rows" (slice (slice "Model" "510A-15ARR") (slice "Name" "sevenbalb") (slice "OS" "Ubuntu 26.04 LTS") (slice "Uptime" "" "uptime")))
+  (dict "tab" "CPU" "title" "AMD Ryzen 3 2200G" "text" "Everything on this site and everything else I host shares these four cores." "rows" (slice (slice "Cores" "4") (slice "Speed" "3.5 GHz")))
+  (dict "tab" "Graphics" "title" "AMD Radeon Vega 8" "text" "It's built into the CPU. There's no graphics card." "rows" (slice (slice "Slot" "Empty")))
+  (dict "tab" "Memory" "title" "14 GB of usable memory" "text" "" "meter" "mem_pct" "rows" (slice (slice "Memory" "" "mem") (slice "Swap" "" "swap")))
+  (dict "tab" "SSD" "title" "500 GB WD Blue" "text" "Ubuntu lives here." "meter" "disk_pct" "rows" (slice (slice "Mounted at" "/") (slice "Used" "" "disk")))
+  (dict "tab" "NVMe" "title" "1 TB Crucial P3" "text" "Everything big lives here." "meter" "media_pct" "rows" (slice (slice "Mounted at" "/media") (slice "Used" "" "media")))
+  (dict "tab" "Monitor" "title" "Roku 40R3BX" "text" "The monitor is a TV." "rows" (slice (slice "Size" "40 inches") (slice "Resolution" "1920x1080, 60 Hz")))
+  (dict "tab" "Containers" "title" "Docker containers" "text" "This website is one of them." "rows" (slice (slice "Running" "" "containers") (slice "Proxy" "Traefik") (slice "Tunnel" "Cloudflare")))
+-}}
+<section class="wx-box" id="server-tour" aria-label="Server tour">
+  <div class="spc-outlook-head">
+    <span class="spc-outlook-title">What this site runs on</span>
+    <span class="spc-alerts">Up <span data-stat="uptime">--</span></span>
+  </div>
+  <div class="spc-day-strip" role="tablist" aria-label="Parts">
+    {{- range $i, $p := $parts }}
+    <button type="button" class="spc-day-btn" role="tab" id="tour-tab-{{ $i }}" aria-controls="tour-text-{{ $i }}" aria-selected="{{ eq $i 0 }}" data-part="{{ $i }}"><span class="spc-day-num">{{ $p.tab }}</span></button>
+    {{- end }}
+  </div>
+  <div class="spc-controls">
+    <button type="button" class="spc-ctrl-btn" data-step="-1">&larr; Prev</button>
+    <label class="spc-slider-wrap"><span id="tour-label">The box</span>
+      <input type="range" min="0" max="{{ sub (len $parts) 1 }}" value="0" aria-label="Part" />
+    </label>
+    <button type="button" class="spc-ctrl-btn" data-step="1">Next &rarr;</button>
+  </div>
+  <div class="tour-body">
+    <svg class="tour-svg" viewBox="0 0 480 400" role="img" aria-label="Drawing of the ideacentre and the TV it is plugged into">
+      <path d="M270 300 H312" stroke="#334538" stroke-width="4" />
+      <g data-part="6">
+        <rect class="hl" x="310" y="232" width="156" height="94" rx="3" fill="#1c211e" stroke="#0e1611" />
+        <rect x="316" y="238" width="144" height="79" fill="#3a754c" />
+        <text x="388" y="282">Roku TV</text>
+        <path d="M340 327 l-10 16 M436 327 l10 16" stroke="#1c211e" stroke-width="5" />
+      </g>
+      <!-- chassis, side on: rear left, front right -->
+      <rect x="24" y="24" width="230" height="340" fill="#aeb8b1" stroke="#4d6152" stroke-width="2" />
+      <path d="M254 24 h18 l6 8 v324 l-6 8 h-18 z" fill="#2c312e" />
+      <rect x="34" y="34" width="150" height="222" fill="#2f6b41" stroke="#124825" />
+      <rect x="194" y="34" width="50" height="222" fill="#c9d1cb" stroke="#7d9c85" />
+      <g data-part="1">
+        <rect class="hl" x="44" y="46" width="84" height="84" rx="4" fill="#1c211e" stroke="#0e1611" />
+        <circle cx="86" cy="88" r="37" fill="#39403c" />
+        <path d="M86 88 q4 -30 22 -28 M86 88 q30 -6 34 12 M86 88 q18 24 2 35 M86 88 q-14 27 -28 16 M86 88 q-32 2 -32 -14 M86 88 q-20 -20 -6 -34" fill="none" stroke="#7b857f" stroke-width="7" stroke-linecap="round" />
+        <circle cx="86" cy="88" r="16" fill="#1c211e" />
+        <text x="86" y="92">CPU</text>
+      </g>
+      <g data-part="3">
+        <rect class="hl" x="140" y="46" width="13" height="96" fill="#1b3f86" stroke="#0f2654" />
+        <rect class="hl" x="160" y="46" width="13" height="96" fill="#1b3f86" stroke="#0f2654" />
+        <text x="157" y="158">RAM</text>
+      </g>
+      <g data-part="5">
+        <rect class="hl" x="106" y="172" width="68" height="22" fill="#1c211e" stroke="#0e1611" />
+        <text x="140" y="187">NVMe</text>
+      </g>
+      <g data-part="2">
+        <rect class="hl" x="40" y="206" width="134" height="16" fill="#1c211e" stroke="#0e1611" />
+        <text x="107" y="240">Empty slot</text>
+      </g>
+      <g data-part="4">
+        <rect class="hl" x="200" y="120" width="38" height="62" fill="#1d5fa8" stroke="#123c6b" />
+        <text x="219" y="155">SSD</text>
+      </g>
+      <rect x="34" y="268" width="110" height="84" fill="#8d9790" stroke="#4d6152" />
+      <text x="89" y="314">Power supply</text>
+      <g data-part="7">
+        <rect class="hl" x="156" y="268" width="88" height="84" fill="#1b6535" stroke="#124825" />
+        <text x="200" y="306">Containers</text>
+        <text x="200" y="324" data-stat="containers">--</text>
+      </g>
+      <g class="tour-panel" data-part="0">
+        <rect class="hl" x="24" y="24" width="230" height="340" fill="#3b413d" stroke="#1c211e" stroke-width="2" />
+        <text x="84" y="58">Lenovo</text>
+        <g fill="#1c211e">
+          {{- range $y := seq 0 15 }}{{ range $x := seq 0 7 }}
+          <circle cx="{{ add 48 (mul $x 9) }}" cy="{{ add 90 (mul $y 9) }}" r="2.6" />
+          {{- end }}{{ end }}
+        </g>
+      </g>
+    </svg>
+    <div>
+      {{- range $i, $p := $parts }}
+      <div class="tour-text" id="tour-text-{{ $i }}" role="tabpanel" aria-labelledby="tour-tab-{{ $i }}"{{ if $i }} hidden{{ end }}>
+        <h3>{{ $p.title }}</h3>
+        {{ with $p.text }}<p>{{ . }}</p>{{ end }}
+        {{ with $p.meter }}<meter min="0" max="100" value="0" data-stat="{{ . }}" aria-label="Percent used"></meter>{{ end }}
+        <dl>
+          {{- range $p.rows }}
+          <dt>{{ index . 0 }}</dt><dd{{ if gt (len .) 2 }} data-stat="{{ index . 2 }}">--{{ else }}>{{ index . 1 }}{{ end }}</dd>
+          {{- end }}
+        </dl>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root = document.getElementById("server-tour");
+  var slider = root.querySelector("input");
+  var steps = root.querySelectorAll("[data-step]");
+  var part = 0;
+
+  function show(i) {
+    part = Math.max(0, Math.min(+slider.max, +i));
+    slider.value = part;
+    root.classList.toggle("tour-open", part > 0);
+    root.querySelectorAll("[role=tab]").forEach(function(t, n) {
+      t.setAttribute("aria-selected", n === part);
+      if (n === part) document.getElementById("tour-label").textContent = t.textContent;
+    });
+    root.querySelectorAll("svg [data-part]").forEach(function(g) {
+      g.classList.toggle("on", part > 0 && +g.dataset.part === part);
+    });
+    root.querySelectorAll(".tour-text").forEach(function(t, n) { t.hidden = n !== part; });
+    steps[0].disabled = part === 0;
+    steps[1].disabled = part === +slider.max;
+  }
+
+  slider.addEventListener("input", function() { show(slider.value); });
+  root.addEventListener("click", function(e) {
+    var el = e.target.closest("[data-step], [data-part]");
+    if (!el) return;
+    if (el.dataset.step) show(part + +el.dataset.step);
+    else if (el.classList.contains("tour-panel")) show(1);
+    else show(el.dataset.part);
+  });
+  show(0);
+})();
+</script>

@@ -1,4 +1,4 @@
-baseURL = "https://wx.jacksovern.xyz/"
+baseURL = "https://jacksovern.xyz/"
 locale = "en-us"
 title = "Jack's Weather Resources"
 theme = ["accessible-minimalism"]
@@ -9,7 +9,6 @@ enableRobotsTXT = true
 [params]
   author = "Jack Sovern"
   description = "Meteorology links, radar/satellite loops, and cheat sheets I use to teach myself weather"
-  homeUrl = "https://jacksovern.xyz/"
 
 [markup.goldmark.renderer]
   unsafe = true

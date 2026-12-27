@@ -41,7 +41,7 @@
   var root = document.getElementById("nws-afd-reader");
   if (!root) return;
 
-  var useProxy = location.hostname === "wx.jacksovern.xyz";
+  var useProxy = /(^|\.)jacksovern\.xyz$/.test(location.hostname);
   var API = useProxy ? "/api/nws/" : "https://api.weather.gov/";
 
   var state = { wfo: "DVN", raw: false, cache: {} };

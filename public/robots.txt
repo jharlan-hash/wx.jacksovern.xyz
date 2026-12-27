@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wx.jacksovern.xyz/sitemap.xml
+Sitemap: https://jacksovern.xyz/sitemap.xml
