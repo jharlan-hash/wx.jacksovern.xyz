@@ -67,10 +67,10 @@ description = "Meteorology links, radar/satellite loops, and cheat sheets I use 
     </div>
   </div>
   <div class="wx-box">
-    <div class="wx-box-title">Archives and reading</div>
+    <div class="wx-box-title">AER Lab (University of Iowa)</div>
     <div class="wx-box-body">
-      <p>METAR lookup, past events, IEM text products, and Severe Weather 101</p>
-      <div><a href="/posts/on-the-chase/">On the chase</a> &middot; <a href="/posts/publications/">Publications</a></div>
+      <p>Where I work: satellite remote sensing, aerosol modeling, and Earth system research under Dr. Jun Wang</p>
+      <div><a href="/posts/publications/">About AER Lab</a> &middot; <a href="https://arroma.uiowa.edu/" target="_blank" rel="nofollow noopener noreferrer">arroma.uiowa.edu</a></div>
     </div>
   </div>
 </div>

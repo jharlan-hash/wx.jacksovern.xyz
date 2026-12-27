@@ -38,10 +38,10 @@ description = "Radar viewers, live CONUS mosaic, VCP and dual-pol tables, beam h
 
 <div class="wx-live-card">
   <a href="https://radar.weather.gov/" target="_blank" rel="nofollow noopener noreferrer">
-    <img src="https://radar.weather.gov/ridge/standard/CONUS_0.gif" alt="Current NWS CONUS radar mosaic" />
+    <img src="https://radar.weather.gov/ridge/standard/CONUS-LARGE_loop.gif" width="3400" height="1600" loading="lazy" decoding="async" alt="Live animated NWS CONUS radar mosaic" />
   </a>
   <div class="wx-live-cap">
-    <span class="wx-caption-title">NWS CONUS base reflectivity</span>
+    <span class="wx-caption-title">NWS CONUS base reflectivity loop</span>
     <span class="mono muted">live from radar.weather.gov</span>
   </div>
 </div>

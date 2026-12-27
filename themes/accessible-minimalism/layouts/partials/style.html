@@ -99,8 +99,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 12px;
     padding: 4px 16px;
     background-color: var(--surface-bar);
     border-bottom: 1px solid var(--border);
@@ -109,18 +109,26 @@
   }
 
   .util-clock {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .util-clock span {
     color: var(--text);
   }
 
+  .util-local[hidden] {
+    display: none;
+  }
+
   .util-links {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 8px;
+    white-space: nowrap;
   }
 
   .util-links a,
@@ -271,7 +279,7 @@
   }
 
   code {
-    font-family: "Courier New", Courier, monospace;
+    font-family: inherit;
     font-size: 12px;
     background-color: var(--surface-subtle);
     border: 1px solid var(--border);
@@ -287,7 +295,7 @@
   }
 
   .mono {
-    font-family: "Courier New", Courier, monospace;
+    font-family: inherit;
     font-size: 12px;
     font-variant-numeric: tabular-nums;
   }
@@ -575,11 +583,11 @@
     font-weight: 600;
   }
 
-  table.wx-table tr:nth-child(even) td {
+  table.wx-table tbody tr:nth-child(even) td:not([class*="risk-"]) {
     background-color: var(--surface-subtle);
   }
 
-  table.wx-table tbody tr:hover td:not([class^="risk-"]) {
+  table.wx-table tbody tr:hover td:not([class*="risk-"]) {
     background-color: var(--surface-bar);
   }
 
@@ -593,12 +601,12 @@
     white-space: nowrap;
   }
 
-  .risk-tstm { background-color: #c1e9c1; color: var(--text); font-weight: 600; }
-  .risk-mrgl { background-color: #2f6d31; color: #ffffff; font-weight: 600; }
-  .risk-slgt { background-color: #f6e05e; color: var(--text); font-weight: 600; }
-  .risk-enh  { background-color: #e6953b; color: var(--text); font-weight: 600; }
-  .risk-mdt  { background-color: #c53030; color: #ffffff; font-weight: 600; }
-  .risk-high { background-color: #e879f9; color: var(--text); font-weight: 600; }
+  table.wx-table td.risk-tstm, .risk-tstm { background-color: #c1e9c1; color: var(--text); font-weight: 600; }
+  table.wx-table td.risk-mrgl, .risk-mrgl { background-color: #2f6d31; color: #ffffff; font-weight: 600; }
+  table.wx-table td.risk-slgt, .risk-slgt { background-color: #f6e05e; color: var(--text); font-weight: 600; }
+  table.wx-table td.risk-enh,  .risk-enh  { background-color: #e6953b; color: var(--text); font-weight: 600; }
+  table.wx-table td.risk-mdt,  .risk-mdt  { background-color: #c53030; color: #ffffff; font-weight: 600; }
+  table.wx-table td.risk-high, .risk-high { background-color: #e879f9; color: var(--text); font-weight: 600; }
 
   .wx-loops-grid {
     display: grid;
@@ -712,7 +720,6 @@
   }
 
   .not-found-code {
-    font-family: "Courier New", Courier, monospace;
     font-size: 13px;
     font-weight: 600;
     color: var(--danger);
@@ -976,9 +983,9 @@
   .spc-raw-pre {
     margin: 0;
     white-space: pre-wrap;
-    font-family: "Courier New", Courier, monospace;
+    font-family: inherit;
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--text);
   }
 
@@ -1044,7 +1051,7 @@
     padding: 4px 8px;
     border: 1px solid var(--border-strong);
     border-radius: 2px;
-    font-family: "Courier New", Courier, monospace;
+    font-family: inherit;
     font-size: 13px;
     text-transform: uppercase;
     color: var(--text);
@@ -1092,11 +1099,109 @@
     padding: 4px 8px;
     border: 1px solid var(--border-strong);
     border-radius: 2px;
-    font-family: "Courier New", Courier, monospace;
+    font-family: inherit;
     font-size: 12px;
     font-variant-numeric: tabular-nums;
     color: var(--text);
     background-color: var(--surface);
+  }
+
+  /* Gallery & cheat-sheet lightbox */
+  .wx-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: rgba(14, 22, 17, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .wx-lightbox[hidden] {
+    display: none;
+  }
+
+  .wx-lightbox-dialog {
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    max-width: 94vw;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .wx-lightbox-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 12px;
+  }
+
+  .wx-lightbox-title {
+    font-weight: 600;
+  }
+
+  .wx-lightbox-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wx-lightbox-actions a,
+  .wx-lightbox-actions a:visited {
+    color: var(--surface-bar);
+    text-decoration: underline;
+  }
+
+  .wx-lightbox-actions a:hover {
+    color: #ffffff;
+  }
+
+  .wx-lightbox-stage {
+    position: relative;
+    background-color: var(--media-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    min-width: 280px;
+    min-height: 200px;
+  }
+
+  .wx-lightbox-stage img {
+    max-width: 88vw;
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background-color: #ffffff;
+  }
+
+  .wx-lightbox-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: var(--surface-bar);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  @media (max-width: 680px) {
+    .util-local {
+      display: none;
+    }
+
+    .util-bar {
+      flex-wrap: wrap;
+    }
   }
 
   /* Inline SVG technical diagram */

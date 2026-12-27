@@ -1,8 +1,8 @@
-<header class="util-bar">
-  <div class="util-clock mono">
-    UTC: <span id="utc-clock">{{ now.UTC.Format "2006-01-02 15:04:05" }}</span>
+<header class="util-bar" id="util-bar">
+  <div class="util-clock" id="util-clock">
+    UTC: <span id="utc-clock">{{ now.UTC.Format "2006-01-02 15:04:05" }}</span><span class="util-local" id="util-local"><span class="util-sep" aria-hidden="true"> | </span>Local: <span id="local-clock">--</span></span>
   </div>
-  <div class="util-links">
+  <div class="util-links" id="util-links">
     <a href="/posts/">All sections</a>
     <span class="util-sep" aria-hidden="true">|</span>
     <a href="/index.xml">RSS</a>
@@ -33,15 +33,38 @@
 </nav>
 <script>
 (function(){
-  var el = document.getElementById("utc-clock");
-  if (!el) return;
+  var utcEl = document.getElementById("utc-clock");
+  var localEl = document.getElementById("local-clock");
+  var localWrap = document.getElementById("util-local");
+  var bar = document.getElementById("util-bar");
+  var clock = document.getElementById("util-clock");
+  var links = document.getElementById("util-links");
+  if (!utcEl) return;
+
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function fitBar() {
+    if (!bar || !clock || !links || !localWrap) return;
+    localWrap.hidden = false;
+    var needed = clock.scrollWidth + links.scrollWidth + 48;
+    if (needed > bar.clientWidth) {
+      localWrap.hidden = true;
+    }
+  }
   function tick() {
     var d = new Date();
-    el.textContent = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) + " " +
+    utcEl.textContent = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) + " " +
       pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + ":" + pad(d.getUTCSeconds());
+    if (localEl) {
+      try {
+        localEl.textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit", timeZoneName: "short" });
+      } catch (e) {
+        localEl.textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      }
+    }
   }
   tick();
+  fitBar();
   setInterval(tick, 1000);
+  window.addEventListener("resize", fitBar);
 })();
 </script>

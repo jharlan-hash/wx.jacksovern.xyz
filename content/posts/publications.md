@@ -1,10 +1,16 @@
 +++
 draft = false
 title = 'Publications'
-description = "Journals, NWS training, and Python meteorology tools"
+description = "AER Lab at the University of Iowa, journals, NWS training, and Python meteorology tools"
 +++
 
-Nothing here yet. If I finish a case study or some notes, I'll put them here.
+Nothing of my own posted here yet. If I finish a case study or some notes, I'll put them here.
+
+## AER Lab at the University of Iowa
+
+Even though the University of Iowa doesn't have a meteorology program, I work at the [Atmospheric and Environmental Research (AER) Lab](https://arroma.uiowa.edu/) here under Dr. Jun Wang, housed through the [Iowa Technology Institute](https://iti.uiowa.edu/).
+
+The group works on satellite remote sensing, wildfire and aerosol modeling, air quality, and Earth system modeling, along with real-time tools like FireAQ and the Earth System Modeling Complex (ESMC).
 
 <div class="spc-trio">
   <div class="wx-box">

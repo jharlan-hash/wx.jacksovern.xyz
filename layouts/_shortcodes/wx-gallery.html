@@ -51,7 +51,7 @@
   "storm-top-divergence-and-hail-size" "Storm-Top Divergence & Hail Size"
   "vrot" "Rotational Velocity (Vrot)"
 -}}
-<div class="wx-gallery-grid">
+<div class="wx-gallery-grid" data-lightbox-group="gallery-{{ .Ordinal }}">
   {{- range $idx, $entry := $images -}}
     {{- $img := $entry.res -}}
     {{- $base := path.Base $img.Name -}}
@@ -72,7 +72,7 @@
     {{- $rotated := $img.Filter images.AutoOrient -}}
     {{- $thumb := $rotated.Fit "600x600 q85" -}}
     <div class="wx-thumb{{ if eq $fitMode "cover" }} is-photo{{ end }}">
-      <a href="{{ $img.RelPermalink }}">
+      <a href="{{ $img.RelPermalink }}" data-lightbox-src="{{ $img.RelPermalink }}" data-lightbox-caption="{{ $alt }}">
         <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" decoding="async" alt="{{ $alt }}" />
         {{- if $showCaption }}
         <div class="wx-thumb-caption">{{ $label }}</div>
@@ -81,4 +81,85 @@
     </div>
   {{- end -}}
 </div>
+<div class="wx-lightbox" id="wx-lightbox-{{ .Ordinal }}" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="wx-lightbox-dialog">
+    <div class="wx-lightbox-bar">
+      <span class="wx-lightbox-title" data-lb-title></span>
+      <div class="wx-lightbox-actions">
+        <a href="#" target="_blank" rel="noopener" data-lb-full>Open full image</a>
+        <button type="button" class="spc-ctrl-btn" data-lb-close>Close</button>
+      </div>
+    </div>
+    <div class="wx-lightbox-stage">
+      <img src="" alt="" data-lb-img />
+    </div>
+    <div class="wx-lightbox-nav">
+      <button type="button" class="spc-ctrl-btn" data-lb-prev>&larr; Prev</button>
+      <span class="mono muted" data-lb-count></span>
+      <button type="button" class="spc-ctrl-btn" data-lb-next>Next &rarr;</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var grid = document.querySelector('[data-lightbox-group="gallery-{{ .Ordinal }}"]');
+  var lb = document.getElementById("wx-lightbox-{{ .Ordinal }}");
+  if (!grid || !lb) return;
+  var links = Array.prototype.slice.call(grid.querySelectorAll("a[data-lightbox-src]"));
+  if (!links.length) return;
+  var imgEl = lb.querySelector("[data-lb-img]");
+  var titleEl = lb.querySelector("[data-lb-title]");
+  var fullEl = lb.querySelector("[data-lb-full]");
+  var countEl = lb.querySelector("[data-lb-count]");
+  var prevBtn = lb.querySelector("[data-lb-prev]");
+  var nextBtn = lb.querySelector("[data-lb-next]");
+  var closeBtn = lb.querySelector("[data-lb-close]");
+  var current = 0;
+  var lastFocus = null;
+
+  function show(idx) {
+    current = (idx + links.length) % links.length;
+    var a = links[current];
+    var src = a.getAttribute("data-lightbox-src");
+    var cap = a.getAttribute("data-lightbox-caption") || "";
+    imgEl.src = src;
+    imgEl.alt = cap;
+    titleEl.textContent = cap;
+    fullEl.href = src;
+    countEl.textContent = (current + 1) + " / " + links.length;
+  }
+
+  function open(idx) {
+    lastFocus = document.activeElement;
+    show(idx);
+    lb.hidden = false;
+    closeBtn.focus();
+  }
+
+  function close() {
+    lb.hidden = true;
+    imgEl.src = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  links.forEach(function(a, idx) {
+    a.addEventListener("click", function(e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      open(idx);
+    });
+  });
+
+  prevBtn.addEventListener("click", function() { show(current - 1); });
+  nextBtn.addEventListener("click", function() { show(current + 1); });
+  closeBtn.addEventListener("click", close);
+  lb.addEventListener("click", function(e) { if (e.target === lb) close(); });
+  document.addEventListener("keydown", function(e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(current - 1);
+    else if (e.key === "ArrowRight") show(current + 1);
+  });
+})();
+</script>
 {{- end -}}
