@@ -24,7 +24,7 @@
           {{- $sizeLabel = printf "%.0f KB" (div (float $bytes) 1024.0) -}}
         {{- end -}}
         <div class="spc-panel{{ if eq $i 0 }} is-active{{ end }}" id="panel-{{ $t.id }}" role="tabpanel" aria-labelledby="tab-{{ $t.id }}">
-          <video controls loop muted playsinline preload="{{ if eq $i 0 }}metadata{{ else }}none{{ end }}"{{ if eq $i 0 }} data-autoplay="1"{{ end }}{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }} aria-label="{{ $t.label }}">
+          <video{{ if eq $i 0 }} autoplay{{ end }} controls loop muted playsinline preload="{{ if eq $i 0 }}auto{{ else }}metadata{{ end }}"{{ if eq $i 0 }} data-autoplay="1"{{ end }}{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }} aria-label="{{ $t.label }}">
             <source src="{{ $video.RelPermalink }}" type="video/mp4" />
             Your browser does not support inline video. <a href="{{ $video.RelPermalink }}">Download loop ({{ $sizeLabel }})</a>
           </video>
@@ -49,7 +49,6 @@
   if (!root) return;
   var tabs = Array.prototype.slice.call(root.querySelectorAll(".spc-tab"));
   var panels = Array.prototype.slice.call(root.querySelectorAll(".spc-panel"));
-  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function activate(id, focusTab) {
     tabs.forEach(function(btn) {
       var selected = btn.getAttribute("data-tab") === id;
@@ -62,7 +61,7 @@
       panel.classList.toggle("is-active", active);
       var vid = panel.querySelector("video");
       if (vid) {
-        if (active && !reducedMotion) {
+        if (active) {
           vid.play().catch(function(){});
         } else {
           vid.pause();
@@ -86,9 +85,7 @@
       }
     });
   });
-  if (!reducedMotion) {
-    var first = root.querySelector('video[data-autoplay="1"]');
-    if (first) first.play().catch(function(){});
-  }
+  var first = root.querySelector('video[data-autoplay="1"]');
+  if (first) first.play().catch(function(){});
 })();
 </script>

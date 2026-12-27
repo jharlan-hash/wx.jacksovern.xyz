@@ -9,8 +9,6 @@
   "highmore_sd_29jun26" "Highmore, SD Mini-Derecho (131.3 mph, Jun 29, 2026)"
   "ikefp" "Hurricane Ike (CIMSS Microwave)"
   "mimictpw_global2_latestfp" "MIMIC-TPW Global Latest"
-  "tempo_no2_loop" "NASA TEMPO Tropospheric NO2"
-  "omps_aerosol_jul26" "NOAA-20 OMPS UV Aerosol Index (Jul 2026)"
 -}}
 {{- if $heading }}
 <h2>{{ $heading }}</h2>
@@ -34,7 +32,7 @@
       {{- $metaLabel = "Auto-updated" -}}
     {{- end -}}
     <div class="wx-card">
-      <video controls loop muted playsinline preload="metadata"{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }} aria-label="{{ $label | plainify }}">
+      <video autoplay controls loop muted playsinline preload="auto"{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }} aria-label="{{ $label | plainify }}">
         <source src="{{ $video.RelPermalink }}" type="video/mp4" />
         Your browser does not support inline video. <a href="{{ $video.RelPermalink }}">Download loop ({{ $sizeLabel }})</a>
       </video>
